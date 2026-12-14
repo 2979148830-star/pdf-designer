@@ -1,80 +1,147 @@
-# 万能 PDF 工具箱
+<p align="center"><img src="assets/images/app-icon.png" width="88" alt="万能 PDF 工具箱图标"></p>
 
-原生微信小程序与 Python 文件处理服务，提供 PDF、办公文档和图片处理。
+<h1 align="center">万能 PDF 工具箱</h1>
 
-当前源码版本 v3.0.3，包含 47 个页面、33 项 PDF/办公工具、20 项图片工具和 86 款界面风格。
+一款已上线的微信小程序，可以整理 PDF、转换办公文档、处理图片，也可以给页面和工具卡片换皮肤。当前源码版本为 **v3.0.3**。
 
-## 功能
+| 累计用户 | 添加至「我的小程序」 | PDF 与图片工具 | 界面风格 |
+| :---: | :---: | :---: | :---: |
+| **1,139 人** | **174 人** | **53 项** | **86 款** |
 
-- PDF：转换、合并、拆分、删除/提取/排序页面、压缩、裁剪、旋转、拼版、水印与签名。
-- 隐私与文字：PDF 加密/解密、修改密码、权限设置、清除元数据、OCR、文字提取。
-- 图片：压缩、格式转换、调整尺寸、裁剪、拼接、抠图、修复、滤镜、标注及证件照。
-- 使用体验：先显示本地选择结果，本地解析 PDF 页数，逐步加载页面预览；缓存管理、任务记录、独立换肤。
-- 内容检查：自定义文字与反馈使用微信文字安全检查；图片同步检查和 AES 异步回调；检查异常不放行。
+用户数据来自微信小程序后台，截至 **2026 年 12 月 13 日**。
 
-## 快速预览
+[界面截图](#界面截图) · [自定义换肤](#自定义换肤) · [工具清单](#工具清单) · [工程实现](#工程实现) · [本地体验](#本地体验) · [部署与测试](#部署与测试)
 
-1. 将本仓库导入微信开发者工具。`project.config.json` 使用游客 AppID；需要微信云能力时改为自己的小程序 AppID。
-2. `config/app.js` 默认 `MOCK_MODE: true`，便于查看页面交互；演示模式不生成真实处理文件。
-3. 需要真实处理时启动后端，并将 `MOCK_MODE` 改为 `false`。本地连接保持 `CLOUD_MODE: false`、`API_BASE_URL: 'http://127.0.0.1:8787'`。开发者工具的本地请求设置也应允许访问该地址。
+## 界面截图
 
-## 本地后端
+以下五张是小程序真机截图，点击可查看大图。
 
-需要 Python 3.10 或更新版本。Windows 可在仓库根目录运行：
+| 首页 · 搜索与常用 PDF 工具 | 图片 · 分类浏览与最近使用 | 我的 · 风格自定义入口 |
+| :---: | :---: | :---: |
+| [<img src="docs/screenshots/home.jpg" width="230" alt="首页换肤效果，显示最近使用、格式转换和 PDF 操作">](docs/screenshots/home.jpg) | [<img src="docs/screenshots/images.jpg" width="230" alt="图片处理页，显示搜索、最近使用和图片工具分组">](docs/screenshots/images.jpg) | [<img src="docs/screenshots/profile.jpg" width="230" alt="我的页面，显示工具数量、风格自定义和版本">](docs/screenshots/profile.jpg) |
+
+| 文件 · 进度、搜索与批量管理 | 帮助 · 指南、常见问题与反馈 |
+| :---: | :---: |
+| [<img src="docs/screenshots/files.jpg" width="230" alt="文件页，显示任务记录搜索、批量管理和 24 小时清理提示">](docs/screenshots/files.jpg) | [<img src="docs/screenshots/help.jpg" width="230" alt="帮助与说明页，提供新手指南、功能区别、热门问题和换肤教程">](docs/screenshots/help.jpg) |
+
+## 自定义换肤
+
+打开 **我的 → 风格自定义**。可以让首页的「格式转换」用萌宠背景，图片页的「智能修图」用另一款风格，再给「文件」页选一张浅色整页背景。
+
+- **卡片背景**可以按首页和图片处理页分别设置。支持给一整页的工具卡片统一换肤，也可以单独设置「最近使用」或任意工具分组。
+- **整页背景**可以分别设置首页、图片、文件、帮助、我的，也可以统一应用到五个页面。卡片和整页背景可以自由组合。
+- **主题库**包含经典留白、东方水墨与浮世绘、西方艺术风格、萌宠、风景和像素等。画家主题是 AI 生成的风格再创作。首次进入时，首页和图片页会从预设搭配中选一套作为起始风格。
+- **预览与保存**可以按类别筛选，在设置中预览，也可以点「随机搭配风格」或恢复经典风格。点击「保存设置」后再用「查看效果」打开对应页面。设置保存在当前设备的小程序中。
+
+| 橘猫游戏室 | 山间来信 | 莫奈·睡莲晨光 | 北斋·神奈川浪花 |
+| :---: | :---: | :---: | :---: |
+| <img src="assets/theme-previews/cat-gaming.jpg" width="108" alt="猫咪电竞主题小图"> | <img src="assets/theme-previews/misty-lake.jpg" width="108" alt="山间来信主题小图"> | <img src="assets/theme-previews/art-monet-lilies.jpg" width="108" alt="印象派睡莲主题小图"> | <img src="assets/theme-previews/art-hokusai-wave.jpg" width="108" alt="浮世绘海浪主题小图"> |
+
+## 工具清单
+
+### PDF 与办公文档 · 33 项
+
+| 分类 | 工具 |
+| --- | --- |
+| 格式转换（6） | Word 转 PDF、PDF 转 Word、图片转 PDF、PDF 转图片、Excel 转 PDF、PPT 转 PDF |
+| PDF 操作（7） | 合并、拆分、提取页、删除页、压缩、统一页宽、调整页序 |
+| 页面操作（5） | 页面拼版、页面切分、裁剪、旋转、页码与页眉页脚 |
+| 标注与签名（3） | 手写签名、图片水印、文字水印 |
+| PDF 安全（5） | 加密、解密、修改密码、权限设置、清除文档元数据 |
+| 实用工具（4） | PDF 转长图、调整为 A4、插入空白页、复制页面 |
+| 文字识别（3） | OCR 文字识别、扫描 PDF 转可搜索 PDF、提取已有文本 |
+
+- **整理资料和打印**。按页码提取所需内容，将几份资料合并并调整顺序。页面拼版支持 1×2、2×1 和 2×2，可以把多页排到同一张纸上，页面切分则可以把一页拆成多个区域。
+- **签名和标注**。可在 PDF 上定位签名图片，调整每张签名的大小和角度。文字水印支持设置颜色、大小、透明度、角度和位置，再应用到文档页面。也可添加页码、页眉和页脚。
+- **扫描资料和文字**。从扫描讲义保留指定页面后，可用「扫描 PDF 转可搜索 PDF」添加 OCR 文字层。已有文本层的文档可直接用「PDF 提取文字」。PDF 转 Word 会把原页面作为图片嵌入 DOCX，以保留公式和图表的外观，正文仍是图片。
+
+### 图片处理 · 20 项
+
+| 分类 | 工具 |
+| --- | --- |
+| 基础处理（6） | 压缩、格式转换、调整尺寸、裁剪、旋转与翻转、图片拼接 |
+| 智能修图（5） | 智能抠图、去水印、消除笔、画质修复、老照片修复 |
+| 美化与标注（5） | 图片水印、添加文字、滤镜与调色、边框与留白、九宫格切图 |
+| 文档与隐私（4） | 证件照制作、文档扫描增强、图片提取文字、打码与模糊 |
+
+可从相册或聊天选择 JPG、PNG、WEBP 原图。编辑页面提供预览、规格参数和处理结果入口。
+
+- **批量整理图片**。用一组参数压缩、转换或调整多张图片，拼接时可调整图片顺序。PNG 压缩采用无损优化，JPG 与 WEBP 可以调整压缩质量。
+- **处理主体和局部**。抠图可以导出透明 PNG。证件照可选一寸、二寸或小二寸，搭配白、蓝或红底，也能生成 6 寸排版。消除笔支持涂抹、撤销和清空，去水印与打码可以指定处理区域。
+- **修复和扫描**。画质修复提供降噪、锐化和放大，老照片可以手动标记划痕并选择黑白上色。扫描增强支持透视校正与文字增强，图片 OCR 可以提取中英文并导出为 TXT。
+
+## 文件处理流程
+
+1. **找工具并选文件**。首页和图片页都有搜索与「最近使用」。导入 PDF 后先显示文件信息，支持本地读取的 PDF 会先显示页数，缩略图再按需加载。图片则先显示原图预览。
+2. **设置参数并查看进度**。按工具选择页码、调整顺序，或编辑水印、裁剪框和标记区域。提交后到「文件」页按名称或工具搜索任务、按状态筛选，也可以从未处理记录回到对应工具。
+3. **打开、保存或分享结果**。任务完成后可以打开结果，图片可保存到相册。批量下载的结果可在「文件 → 本地缓存」重新打开或删除。需要长期保留时可导出到手机或保存到相册。
+
+PDF 单文件上限 **50 MB**，图片单张上限 **10 MB**。支持批量的图片工具可选最多 **20 张原图**，图片转 PDF 可选最多 **30 张**，同时受单次任务总容量限制。服务端任务文件默认 **24 小时**后清理。
+
+「帮助」页提供可搜索的新手指南、功能对比、常见问题和换肤教程，例如如何区分 PDF 合并和页面拼版，或在上传后如何继续处理。
+
+## 工程实现
+
+```mermaid
+flowchart LR
+    Select[微信小程序选择文件] --> Preview[本地读取页数或显示图片预览]
+    Select --> Register[上传与登记]
+    Register --> Queue[Flask 创建任务]
+    Queue --> Worker[后台处理器]
+    Worker --> Result[预览 缓存 导出]
+    Queue --> SQLite[(SQLite 任务状态)]
+    Worker --> Storage[(本地目录或 COS)]
+```
+
+| 问题 | 实现与取舍 |
+| --- | --- |
+| **选文件后如何尽快开始编辑** | 先显示文件卡片，再用裁剪后的 `pdf-lib` 解析器逐个读取 PDF 页数。加密、损坏或解析器不支持的文件交给后端处理。后端就绪后，靠近可见区域的页面才拉取缩略图，请求限制并发并复用结果。这样可将选页操作与整份文件的预览渲染分开。 [本地页数读取](utils/pdf-metadata.js) · [预览请求](utils/page-preview.js) |
+| **换肤如何避免互相覆盖** | 卡片与整页分别保存设置。首页和图片页的「最近使用」各有配置，五个主页面也各有背景。设置页维护一份草稿，保存时才写入本机。主题选择器使用随包的小图，完整版背景按需从云存储加载。 [风格模型](utils/appearance.js) · [设置页](pages/appearance/index.js) |
+| **批量图片如何复用预览和编辑器** | 20 项图片工具共用工具配置和编辑器。选图后先显示列表，再读取尺寸。支持批量的工具按同一组参数处理多张原图，裁剪、打码等工具按各自的选区或笔画执行。抠图与照片上色在服务端调用模型。 [图片工具配置](utils/image-tools.js) · [图片编辑器](pages/image-editor/index.js) · [处理器](server/image_processing.py) |
+| **上传、处理和恢复如何衔接** | 文件登记与任务执行分开，登记队列限制并发和等待数量。任务状态记录在 SQLite，前端用轮询显示进度。部分未处理记录保留工具入口和编辑参数，可从「文件」页继续。已保存的结果缓存按任务和文件索引管理，可再次打开。 [任务服务](server/app.py) · [未处理记录](utils/unprocessed.js) · [本地缓存](utils/saved-results.js) |
+| **上线后如何处理文件与反馈** | 文件和任务按用户隔离，后台按默认保留期限清理。生产环境中，图片先经过同步检查，再进入异步复核流程。复核拒绝后，对应结果无法继续下载。自定义文字与反馈描述由后端检查，检测结果明确通过后才提交任务或保存反馈。 [内容检查](server/content_security.py) · [部署说明](deploy/tencent-cloudbase/DEPLOYMENT.md) |
+
+## 本地体验
+
+1. 在微信开发者工具中导入仓库根目录。`project.config.json` 使用游客 AppID，接入自己的微信云环境时改为对应的小程序 AppID。
+2. `config/app.js` 默认启用 `MOCK_MODE`，可以浏览界面和演示流程。真实转换、修图和文件下载需要运行后端。公开仓库内置 85 张主题小图，截图里的完整背景由小程序的云存储加载。
+3. 要在开发者工具中连接本地后端，将 `MOCK_MODE` 改为 `false`，保持 `CLOUD_MODE: false` 和 `API_BASE_URL: 'http://127.0.0.1:8787'`，并允许开发者工具访问本地服务。
+
+### 启动后端
+
+需要 Python 3.10 或更新版本。Windows 可在仓库根目录运行以下命令，首次会安装依赖并准备约 134 MB 的图片模型。
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File ./start-server.ps1
 ```
 
-首次运行安装 Python 依赖并下载约 134MB 图片模型。也可以手动启动：
+也可手动创建并激活虚拟环境，再运行以下命令。开发者工具可访问 `http://127.0.0.1:8787`，通过 `/health` 检查启动状态。
 
 ```sh
-python -m venv server/.venv
-# 激活虚拟环境后：
 python -m pip install -r server/requirements.txt
 python server/prepare_image_models.py
 python server/app.py
 ```
 
-默认接口为 `http://127.0.0.1:8787`，健康检查为 `/health`。LibreOffice 用于办公转换，Tesseract 及对应语言包用于 OCR；Dockerfile 包含这些依赖。
+## 部署与测试
 
-## 云托管与配置
+前端使用原生微信小程序，后端使用 Flask、SQLite 和异步任务队列。PDF 处理和渲染使用 PyMuPDF，图片处理使用 Pillow、OpenCV 和 ONNX Runtime。办公转换需要 LibreOffice 或相应的 Windows Office 引擎，OCR 需要 Tesseract 和对应的中英文语言包。容器配置包含 LibreOffice 和 Tesseract。
 
-见 [部署说明](deploy/tencent-cloudbase/DEPLOYMENT.md) 和 [图片处理说明](deploy/tencent-cloudbase/IMAGE_TOOLS.md)。部署时填写自己的 AppID、云环境、COS 桶和微信服务配置；仓库中的值均为示例，原项目的生产配置没有上传。
-
-- 小程序配置：`config/app.js`、`config/ads.js`、`project.config.json`。
-- 服务端变量示例：`deploy/tencent-cloudbase/.env.example`。密钥仅放在服务端环境变量，不放入小程序代码。
-- 主题完整背景不随仓库提供；小尺寸预览位于 `assets/theme-previews`。使用自己的背景后修改 `utils/appearance.js` 与 `deploy/tencent-cloudbase/functions/themeAssets/index.js` 中的主题云目录，并维护 `themes.json` 白名单。
-- 生产环境启用可信微信身份和强制内容检查；图片处理必须配置 AES 消息推送回调并验证真实送达。
-- 服务当前使用 SQLite 与进程内队列，按单 Gunicorn 进程、单个有状态实例部署。
-
-## 目录
-
-| 目录 | 内容 |
-| --- | --- |
-| `pages` / `components` | 页面与复用组件 |
-| `utils` / `config` | 上传、预览、任务、缓存及配置 |
-| `server` | Python API、文件处理器、内容检查、任务与清理 |
-| `deploy` | 云托管文档、主题云函数和 PDF 解析构建脚本 |
-| `assets` | 图标、应用素材与主题小图 |
-| `tests` | 合成样本与隔离回归 |
-| `scripts` | 主题预览生成和后端打包 |
-
-## 测试
-
-见 [测试说明](tests/README.md)。测试使用合成文件和微信/COS 替身，不应连接生产环境。
+- 使用自己的微信 AppID、云环境和 COS 桶，服务端变量使用 `.env.example` 作为字段参考。完整主题背景使用自己的云资源，主题云函数通过白名单签发图片地址。[CloudBase 云托管部署](deploy/tencent-cloudbase/DEPLOYMENT.md)
+- 生产环境配置可信微信身份、文字及图片安全检查、图片 AES 回调。意见反馈采用文字描述，检测通过后保存。当前服务按单个 Gunicorn 进程和单个有状态实例部署。[图片处理与模型说明](deploy/tencent-cloudbase/IMAGE_TOOLS.md)
+- 完整本地回归包含微信页面编译、文件选择与预览、换肤、处理器和内容安全替身检查，需要本地服务依赖、图片模型及 `WECHAT_COMPILER_DIR` 指向的微信编译器。[测试说明](tests/README.md)
 
 ```sh
 npm install --prefix tests --ignore-scripts --no-audit --no-fund
 python tests/run_checks.py
 ```
 
-完整检查需要后端依赖、已准备的模型和微信 WCC/WCSC 编译器；通过 `WECHAT_COMPILER_DIR` 指定编译器目录。缺少依赖不会被默认为通过。原本地版本曾通过 26 组检查；这不代表当前克隆环境或真实微信上线已经验收。
+| 目录 | 内容 |
+| --- | --- |
+| `pages/`、`components/` | 小程序页面与复用组件 |
+| `utils/`、`config/` | 换肤、PDF 页数读取、任务、缓存与本地配置 |
+| `server/` | 文件处理、任务队列、内容检查与过期清理 |
+| `assets/`、`docs/screenshots/` | 图标、主题小图与真机截图 |
+| `deploy/`、`scripts/`、`tests/` | 部署、构建、打包与回归检查 |
 
-## 资料
-
-- [文件即时显示](docs/file-selection-speed.md)
-- [PDF 新功能 API](docs/pdf-new-features-api.md)
-- [第三方组件说明](THIRD_PARTY_NOTICES.md)
-
-运行数据、用户文件、真实密钥、浏览器配置、原始大图、模型和内部交接记录均不在此公开仓库中。
+[文件选择与预览](docs/file-selection-speed.md) · [PDF 新功能 API](docs/pdf-new-features-api.md) · [第三方组件声明](THIRD_PARTY_NOTICES.md)
