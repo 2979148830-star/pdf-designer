@@ -1,0 +1,25 @@
+<tool-header title="意见反馈" />
+<view class="feedback-page">
+  <view wx:if="{{submittedId}}" class="feedback-success">
+    <view class="success-icon">✓</view>
+    <text class="success-title">感谢你的反馈</text>
+    <text class="success-copy">我们已收到你的意见，反馈编号为</text>
+    <text class="feedback-id" selectable="true">{{submittedId}}</text>
+    <text class="success-note">如果需要后续沟通，请保留这个编号。</text>
+    <view class="feedback-guide">
+      <text class="feedback-guide-title">反馈处理说明</text>
+      <text class="feedback-guide-copy">我们会根据问题描述排查并改进。请保留反馈编号，便于后续核对。</text>
+    </view>
+    <button class="continue-button" bindtap="resetForm">继续提交反馈</button>
+  </view>
+  <view wx:else class="feedback-content">
+    <view class="feedback-intro"><text class="intro-title">告诉我们哪里可以更好</text><text class="intro-copy">问题越具体，越方便我们快速定位和改进。</text></view>
+    <view class="form-card">
+      <view class="field-row" bindtap="selectType"><text class="field-label">问题类型</text><view class="field-value"><text>{{selectedType}}</text><text class="field-arrow">›</text></view></view>
+      <view class="field-block"><text class="field-label">问题描述 <text class="required">*</text></text><textarea value="{{description}}" maxlength="2500" placeholder="请仅描述遇到的问题、操作步骤和期望结果（5至2500字）" auto-height="true" bindinput="onDescriptionInput" /></view>
+      <view class="version-row"><text>小程序版本</text><text>{{version}}</text></view>
+    </view>
+    <view class="privacy-tip">仅提交问题描述，请勿填写联系方式、账号、密码、身份证号或银行卡号。</view>
+    <button class="submit-button" disabled="{{submitting}}" loading="{{submitting}}" bindtap="submit">提交反馈</button>
+  </view>
+</view>

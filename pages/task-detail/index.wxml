@@ -1,0 +1,76 @@
+<tool-header title="任务详情" />
+<view class="task-detail-page">
+  <view class="task-hero {{statusClass}}">
+    <view class="hero-icon"><text>{{heroIcon}}</text></view>
+    <text class="hero-title">{{statusTitle}}</text>
+    <text class="hero-subtitle">{{statusSubtitle}}</text>
+    <view wx:if="{{isProcessing}}" class="hero-progress-wrap">
+      <view class="hero-progress"><view class="hero-progress-inner" style="width: {{progress}}%;"></view></view>
+      <text class="hero-progress-text">{{progress}}%</text>
+    </view>
+  </view>
+
+  <view class="detail-content">
+    <view class="detail-card basic-card">
+      <text class="card-title">基本信息</text>
+      <view class="info-row"><text class="info-label">任务类型</text><text class="info-value">{{task.toolName || '文件处理'}}</text></view>
+      <view class="info-row"><text class="info-label">处理文件</text><text class="info-value ellipsis">{{task.sourceFileName || task.sourceName || '—'}}</text></view>
+      <view class="info-row"><text class="info-label">开始时间</text><text class="info-value">{{startTimeText}}</text></view>
+      <view class="info-row"><text class="info-label">耗时</text><text class="info-value">{{durationText}}</text></view>
+      <view class="info-row last"><text class="info-label">状态</text><text class="status-pill {{statusClass}}"><text class="status-dot"></text>{{statusText}}</text></view>
+    </view>
+
+    <view wx:if="{{isProcessing}}" class="detail-card progress-card">
+      <text class="card-title">处理进度</text>
+      <view class="progress-copy"><text>正在处理你的文件</text><text class="progress-number">{{progress}}%</text></view>
+      <view class="progress-track"><view class="progress-value" style="width: {{progress}}%;"></view></view>
+      <text class="card-hint">处理时间会根据文件大小和任务类型有所不同，请不要关闭小程序。</text>
+    </view>
+
+    <view wx:if="{{isSuccess && files.length}}" class="detail-card output-card">
+      <view class="output-heading"><text class="card-title">输出文件 ({{files.length}})</text><text class="output-hint">处理完成</text></view>
+      <text wx:if="{{rewardAdEnabled}}" class="card-hint">每次打开文件前，需完整观看一段激励视频。</text>
+      <view wx:for="{{files}}" wx:key="index" class="output-file" aria-label="输出文件：{{item.name}}">
+        <view class="output-icon">{{item.typeLabel}}</view>
+        <view class="output-main"><text class="output-name">{{item.name}}</text><text class="output-meta">{{item.sizeText}}<text wx:if="{{item.pageCount}}"> · {{item.pageCount}} 页</text></text></view>
+        <button class="open-button" data-index="{{index}}" disabled="{{busyIndex >= 0}}" loading="{{busyIndex === index}}" aria-label="打开{{item.name}}" bindtap="openOne">打开</button>
+        <button wx:if="{{item.isImage}}" class="open-button image-save-button" data-index="{{index}}" disabled="{{busyIndex >= 0}}" bindtap="saveImage">保存</button>
+      </view>
+      <button wx:if="{{files.length > 1 && files[0].isImage}}" class="save-all-images" disabled="{{busyIndex >= 0}}" bindtap="saveAllImages">全部保存到相册</button>
+    </view>
+
+    <view wx:if="{{isSuccess && textPages.length}}" class="detail-card text-result-card">
+      <view class="output-heading"><text class="card-title">识别文字</text><button class="copy-text-button" bindtap="copyText">复制全部</button></view>
+      <picker wx:if="{{textPageLabels.length > 1}}" mode="selector" range="{{textPageLabels}}" value="{{textPageIndex}}" bindchange="changeTextPage"><view class="text-page-picker">{{textPageLabels[textPageIndex]}} ›</view></picker>
+      <scroll-view class="text-result" scroll-y="true">{{currentTextPage.content}}</scroll-view>
+    </view>
+
+    <view wx:elif="{{isSuccess && outputLoading}}" class="detail-card state-card">
+      <text class="state-title">正在准备输出文件</text>
+      <text class="card-hint">文件已处理完成，正在准备打开方式，请稍候。</text>
+    </view>
+
+    <view wx:elif="{{isSuccess && outputError}}" class="detail-card state-card error-card">
+      <text class="state-title">输出文件暂时不可用</text>
+      <text class="card-hint">{{outputError}}</text>
+      <button class="retry-button" bindtap="loadOutput">重新加载</button>
+    </view>
+
+    <view wx:if="{{isFailed}}" class="detail-card state-card error-card">
+      <text class="state-title">任务处理失败</text>
+      <text class="card-hint">{{task.errorMessage || '服务暂时无法完成处理，请稍后重试。'}}</text>
+      <button class="retry-button" bindtap="retryLoad">重新加载状态</button>
+    </view>
+
+    <view wx:if="{{isSuccess && !files.length && !outputLoading && !outputError}}" class="detail-card state-card">
+      <text class="state-title">任务已完成</text>
+      <text class="card-hint">暂未获取到输出文件，请稍后重新加载。</text>
+      <button class="retry-button" bindtap="loadOutput">重新加载</button>
+    </view>
+
+    <view class="footer-actions">
+      <button bindtap="openFiles">返回文件页</button>
+      <button class="home-button" bindtap="goHome">返回首页</button>
+    </view>
+  </view>
+</view>

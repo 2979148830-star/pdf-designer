@@ -1,0 +1,2 @@
+<ad-custom wx:if="{{visible && adUnitId && custom}}" unit-id="{{adUnitId}}" bindload="onAdLoad" binderror="onAdError" />
+<ad wx:if="{{visible && adUnitId && !custom}}" unit-id="{{adUnitId}}" bindload="onAdLoad" binderror="onAdError" bindclose="onAdClose" />

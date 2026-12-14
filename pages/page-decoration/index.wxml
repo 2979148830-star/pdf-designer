@@ -1,0 +1,35 @@
+<tool-header title="页码页眉页脚" />
+<view class="page-shell">
+  <view class="info-card"><view class="info-icon">i</view><text>设置统一的页眉、页脚和页码。自定义文字会先经<text class="em">内容安全检测</text>，通过后应用到全部页面。</text></view>
+  <upload-box wx:if="{{!file}}" tags="{{['PDF','全部页面','最大50MB']}}" bind:choose="choose" />
+  <block wx:else>
+    <file-card file="{{file}}" pages="{{file.pageCount}}" replaceable bind:replace="choose" bind:remove="remove" />
+    <view class="white-card section-gap preview-card">
+      <view class="between"><text class="parameter-label">效果预览</text><text class="pill">第1页</text></view>
+      <view class="page-preview">
+        <page-preview wx:if="{{file.pages && file.pages[0] && (file.pages[0].thumbnailPath || file.pages[0].thumbnailUrl)}}" src="{{(file.pages[0].thumbnailPath || file.pages[0].thumbnailUrl)}}" mode="scaleToFill" class="pdf-page-source" />
+        <view wx:else class="page-placeholder"><text>PDF</text><text>页面内容预览</text></view>
+        <text wx:if="{{headerText}}" class="preview-text header align-{{headerAlign}}" style="color:{{color}};font-size:{{fontSize + 8}}rpx;">{{headerText}}</text>
+        <text wx:if="{{footerText}}" class="preview-text footer align-{{footerAlign}} page-number-offset-{{pageNumber}}" style="color:{{color}};font-size:{{fontSize + 8}}rpx;">{{footerText}}</text>
+        <text wx:if="{{pageNumber}}" class="preview-text page-number" style="color:{{color}};font-size:{{fontSize + 8}}rpx;">{{numberPreview}}</text>
+      </view>
+    </view>
+    <view class="white-card section-gap settings-card">
+      <text class="parameter-label">页眉</text>
+      <input class="text-input" maxlength="60" value="{{headerText}}" placeholder="可选，例如：项目资料" data-field="headerText" bindinput="changeText" />
+      <view class="align-options"><text wx:for="{{alignments}}" wx:key="key" class="{{headerAlign === item.key ? 'active' : ''}}" data-field="headerAlign" data-value="{{item.key}}" bindtap="selectOption">{{item.label}}</text></view>
+      <text class="parameter-label footer-label">页脚</text>
+      <input class="text-input" maxlength="60" value="{{footerText}}" placeholder="可选，例如：内部文件" data-field="footerText" bindinput="changeText" />
+      <view class="align-options"><text wx:for="{{alignments}}" wx:key="key" class="{{footerAlign === item.key ? 'active' : ''}}" data-field="footerAlign" data-value="{{item.key}}" bindtap="selectOption">{{item.label}}</text></view>
+    </view>
+    <view class="white-card section-gap settings-card">
+      <view class="between page-number-head"><view><text class="parameter-label">添加页码</text><text class="option-copy">显示在页面底部中央</text></view><switch checked="{{pageNumber}}" color="#4C73FF" bindchange="togglePageNumber" /></view>
+      <view wx:if="{{pageNumber}}" class="number-formats"><text wx:for="{{numberFormats}}" wx:key="key" class="{{numberFormat === item.key ? 'active' : ''}}" data-field="numberFormat" data-value="{{item.key}}" bindtap="selectOption">{{item.label}}</text></view>
+      <view class="between size-head"><text>文字大小</text><text>{{fontSize}}pt</text></view>
+      <slider min="8" max="24" value="{{fontSize}}" activeColor="#4C73FF" bindchanging="changeFontSize" bindchange="changeFontSize" />
+      <text class="option-title">文字颜色</text>
+      <view class="color-options"><view wx:for="{{colors}}" wx:key="value" class="color-item {{color === item.value ? 'active' : ''}}" data-color="{{item.value}}" bindtap="selectColor"><view class="color-dot" style="background:{{item.value}};"></view><text>{{item.label}}</text></view></view>
+    </view>
+  </block>
+</view>
+<bottom-action status="{{file ? (hasDecoration ? '样式设置已就绪' : '已选择PDF') : '尚未选择PDF'}}" hint="{{hasDecoration ? '应用到全部页面' : '请至少设置一项内容'}}" button-text="开始添加" disabled="{{!file || !hasDecoration}}" loading="{{loading}}" bind:submit="submit" />

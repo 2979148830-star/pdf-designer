@@ -1,0 +1,14 @@
+<view class="page-top-safe-mask" style="height:{{topScrolled ? safeNavigationHeight : safeTopHeight}}px;" aria-hidden="true"></view>
+<view class="images-page {{pageTheme.active ? 'custom-page-theme' : ''}}" style="{{pageTheme.style}}">
+  <image wx:if="{{pageTheme.image}}" class="page-theme-image" src="{{pageTheme.image}}" mode="aspectFill" aria-hidden="true" />
+  <view class="image-hero">
+    <view class="hero-glow"></view>
+    <view class="hero-top"><view><text class="hero-title">图片处理</text><text class="hero-copy">让每一张图片，都恰到好处。</text></view><view class="hero-art"><view class="art-sun"></view><view class="art-mountain"></view></view></view>
+    <view class="hero-tags"><text>20项工具</text><text>原图处理</text><text>批量更省心</text></view>
+    <view class="image-search"><input value="{{keyword}}" placeholder="搜索工具，例如 抠图、压缩、证件照" bindinput="searchTools" confirm-type="search" /><text wx:if="{{keyword}}" bindtap="clearSearch" aria-role="button">清除</text></view>
+  </view>
+  <view wx:if="{{!keyword && recentTools.length}}" class="image-recent theme-card-surface" style="{{cardThemes['image-recent'].style}}"><image wx:if="{{cardThemes['image-recent'].image}}" class="theme-card-image" src="{{cardThemes['image-recent'].image}}" mode="aspectFill" aria-hidden="true" /><view class="recent-heading"><text>最近使用</text><text>继续创作</text></view><view class="recent-grid"><tool-card wx:for="{{recentTools}}" wx:key="key" tool="{{item}}" color="purple" bind:select="openTool" /></view></view>
+  <view wx:if="{{keyword}}" class="image-summary">找到 {{matchedCount}} 项工具</view>
+  <view class="image-groups"><section-card wx:for="{{visibleGroups}}" wx:key="key" group="{{item}}" background-theme="{{cardThemes[item.key] || emptyTheme}}" bind:select="openTool" /></view>
+  <view wx:if="{{!matchedCount}}" class="image-empty"><text>没有找到相关工具</text><button bindtap="clearSearch">查看全部工具</button></view>
+</view>

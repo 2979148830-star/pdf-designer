@@ -1,0 +1,15 @@
+<view class="tab-bar">
+  <view
+    wx:for="{{list}}"
+    wx:key="pagePath"
+    class="tab-item {{selected === index ? 'active' : ''}}"
+    data-index="{{index}}"
+    data-path="{{item.pagePath}}"
+    aria-role="button"
+    aria-label="{{item.text}}"
+    bindtap="switchTab"
+  >
+    <view class="tab-icon icon-{{item.text === '首页' ? 'home' : item.text === '图片' ? 'image' : item.text === '文件' ? 'file' : item.text === '帮助' ? 'help' : 'profile'}}"></view>
+    <text>{{item.text}}</text>
+  </view>
+</view>

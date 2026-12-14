@@ -1,0 +1,9 @@
+{
+  "component": true,
+  "usingComponents": {
+    "upload-box": "/components/upload-box/index",
+    "file-card": "/components/file-card/index",
+    "bottom-action": "/components/bottom-action/index",
+    "page-thumbnail": "/components/page-thumbnail/index"
+  }
+}

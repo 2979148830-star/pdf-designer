@@ -1,0 +1,2 @@
+@import "../pdf-encrypt/index.wxss";
+.sub-label { display:block; margin-top:24rpx; }

@@ -1,0 +1,11 @@
+<tool-header title="页面旋转" />
+<view class="page-shell">
+  <view class="info-card"><view class="info-icon">i</view><text>选择页面后可左旋90°、右旋90°或旋转180°，支持当前页和全部页面。</text></view>
+  <upload-box wx:if="{{!file}}" tags="{{['PDF','最大50MB']}}" bind:choose="choose" />
+  <block wx:else>
+    <file-card file="{{file}}" pages="{{pages.length}}" replaceable bind:replace="choose" bind:remove="remove" />
+    <view class="white-card section-gap"><view class="between"><text class="parameter-label">旋转范围</text><view class="scope-switch"><text class="{{scope === 'current' ? 'active' : ''}}" data-scope="current" bindtap="setScope">当前页</text><text class="{{scope === 'all' ? 'active' : ''}}" data-scope="all" bindtap="setScope">全部页面</text></view></view><view class="rotate-buttons"><button data-angle="-90" bindtap="rotate">↶ 左旋90°</button><button data-angle="90" bindtap="rotate">↷ 右旋90°</button><button data-angle="180" bindtap="rotate">↻ 180°</button></view></view>
+    <view class="white-card section-gap"><view class="between thumb-head"><text>页面预览</text><text class="primary-text">当前第 {{activePage}} 页</text></view><view class="page-grid"><page-thumbnail wx:for="{{pages}}" wx:key="number" page="{{item}}" selected="{{item.number === activePage}}" bind:select="selectPage" /></view></view>
+  </block>
+</view>
+<bottom-action status="{{file ? '当前第 ' + activePage + ' 页' : '尚未选择文件'}}" hint="{{file ? (scope === 'all' ? '应用到全部页面' : '仅处理当前页设置') : '请先选择PDF'}}" button-text="开始处理" disabled="{{!file}}" loading="{{loading}}" bind:submit="submit" />

@@ -1,0 +1,14 @@
+.empty { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400rpx; margin: 0 26rpx; border: 1rpx solid #e3e9f5; border-radius: 30rpx; background: rgba(255,255,255,.72); color: #8e9db5; }
+.empty-icon { width: 100rpx; height: 118rpx; margin-bottom: 22rpx; padding: 27rpx 18rpx; border: 3rpx solid #c8d2e4; border-radius: 20rpx; transform: rotate(-3deg); }
+.empty-line { width: 100%; height: 7rpx; margin-bottom: 16rpx; border-radius: 8rpx; background: #c8d2e4; }.empty-line.short { width: 60%; }
+.title { font-size: 28rpx; }.description { margin-top: 10rpx; font-size: 23rpx; }
+.empty.compact { min-height:240rpx; padding:28rpx 24rpx; box-sizing:border-box; text-align:center; }
+.compact .empty-icon { width:54rpx; height:64rpx; padding:14rpx 10rpx; margin-bottom:14rpx; border-radius:12rpx; box-sizing:border-box; }
+.compact .empty-line { height:4rpx; margin-bottom:9rpx; }
+.compact .title { font-size:27rpx; font-weight:650; }
+.compact .description { line-height:1.5; }
+.empty.frosted { background:rgba(255,255,255,.74); border-color:rgba(255,255,255,.8); color:#52657e; }
+.frosted .title { color:#314464; }
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .empty.frosted { background:rgba(255,255,255,.64); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px); }
+}

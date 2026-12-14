@@ -1,0 +1,4 @@
+.result-tip { display: flex; align-items: center; gap: 18rpx; margin-top: 26rpx; padding: 26rpx; border-radius: 24rpx; background: #e9fbf2; color: #23a563; }
+.page-shell.compact-top { padding-top: 22rpx; }
+.result-icon { display: flex; align-items: center; justify-content: center; width: 52rpx; height: 52rpx; border-radius: 50%; background: #25b66a; color: #fff; font-weight: 800; }
+.result-title,.result-copy { display: block; }.result-title { font-weight: 750; }.result-copy { margin-top: 4rpx; color: #72a68c; font-size: 23rpx; }

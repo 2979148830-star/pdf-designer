@@ -1,0 +1,40 @@
+<tool-header title="文字水印" />
+<view class="page-shell">
+  <view class="info-card"><view class="info-icon">i</view><text>选择 PDF 并输入水印文字。可添加多条水印，分别调整字号、颜色和位置。</text></view>
+  <upload-box wx:if="{{!file}}" tags="{{['PDF','最大50MB']}}" bind:choose="choosePdfFile" />
+  <block wx:else>
+    <file-card file="{{file}}" replaceable bind:replace="choosePdfFile" bind:remove="removePdf" />
+    <view class="white-card section-gap preview-card">
+      <view class="between preview-card-head"><view><text class="parameter-label">单页实时预览</text><text class="field-copy">调整下方参数，水印效果会立即更新</text></view><text class="pill">第 {{activePage}} 页</text></view>
+      <view class="preview-page"><view class="preview-canvas" style="padding-bottom: {{previewRatio}}%;">
+        <page-preview wx:if="{{previewPage && (previewPage.thumbnailPath || previewPage.thumbnailUrl)}}" class="preview-source" src="{{(previewPage.thumbnailPath || previewPage.thumbnailUrl)}}" mode="scaleToFill" />
+        <view wx:else class="preview-sheet"><view class="preview-title"></view><view class="preview-line"></view><view class="preview-line short"></view><view class="preview-line"></view><view class="preview-line medium"></view><view class="preview-line"></view><view class="preview-line short"></view></view>
+        <block wx:for="{{watermarks}}" wx:key="id"><view wx:if="{{item.text}}" class="text-watermark-position pos-{{item.position}}" style="{{item.previewStyle}}"><text class="text-watermark-preview" style="color: {{item.color}}; font-size: {{item.fontSize}}rpx; opacity: {{item.opacity / 100}}; transform: rotate({{item.rotation}}deg);">{{item.text}}</text></view></block>
+        <text class="preview-page-number">PDF · 第 {{activePage}} 页</text>
+      </view></view>
+      <view class="preview-nav"><button disabled="{{activePage <= 1}}" bindtap="previousPreviewPage">‹ 上一页</button><view class="page-jumper"><input type="number" value="{{activePage}}" bindblur="inputPreviewPage" /><text>/ {{pages.length || 1}}</text></view><button disabled="{{activePage >= pages.length}}" bindtap="nextPreviewPage">下一页 ›</button></view>
+      <text class="apply-note">{{watermarkCount ? watermarkCount + ' 条文字水印将应用到全部页面' : '输入水印文字后将在此处显示效果'}}</text>
+    </view>
+    <view class="white-card section-gap text-card">
+      <view class="between"><view><text class="parameter-label">水印文字</text><text class="field-copy">可添加多条，每条可独立设置样式和位置</text></view><button class="mini-button primary" disabled="{{watermarks.length >= maxWatermarks}}" bindtap="addWatermark">{{watermarks.length >= maxWatermarks ? '已达上限' : '+ 添加水印'}}</button></view>
+      <view wx:for="{{watermarks}}" wx:key="id" class="watermark-row {{index === activeWatermarkIndex ? 'active' : ''}}" data-index="{{index}}" bindtap="selectWatermark">
+        <view class="watermark-row-head"><text>水印 {{index + 1}}</text><text class="input-count">{{item.text.length}} / 30</text><text class="remove-watermark" data-index="{{index}}" catchtap="removeWatermark">移除</text></view>
+        <input class="watermark-input" maxlength="30" value="{{item.text}}" placeholder="例如：仅供内部使用" data-index="{{index}}" bindfocus="selectWatermark" bindinput="changeText" />
+      </view>
+    </view>
+    <view wx:if="{{activeWatermark}}" class="white-card section-gap parameters">
+      <view class="between"><text>水印 {{activeWatermarkIndex + 1}} 字号</text><text>{{activeWatermark.fontSize}}</text></view>
+      <slider min="24" max="72" value="{{activeWatermark.fontSize}}" activeColor="#4C73FF" bindchanging="changeFontSize" bindchange="changeFontSize" />
+      <view class="between"><text>透明度</text><text>{{activeWatermark.transparency}}%</text></view>
+      <slider min="0" max="100" value="{{activeWatermark.transparency}}" activeColor="#4C73FF" bindchanging="changeTransparency" bindchange="changeTransparency" />
+      <view class="range-hint"><text>0% 清晰</text><text>100% 完全透明</text></view>
+      <view class="between"><text>旋转角度</text><text>{{activeWatermark.rotation}}°</text></view>
+      <slider min="-90" max="90" value="{{activeWatermark.rotation}}" activeColor="#4C73FF" bindchanging="changeRotation" bindchange="changeRotation" />
+      <text class="option-title">颜色</text>
+      <view class="color-options"><view wx:for="{{colors}}" wx:key="value" class="color-item {{activeWatermark.color === item.value ? 'active' : ''}}" data-color="{{item.value}}" bindtap="selectColor"><view class="color-dot" style="background: {{item.value}};"></view><text>{{item.label}}</text></view></view>
+      <text class="option-title position-title">位置</text>
+      <view class="position-grid"><view wx:for="{{positions}}" wx:key="key" class="position-item {{activeWatermark.position === item.key ? 'active' : ''}}" data-position="{{item.key}}" bindtap="selectPosition">{{item.label}}</view></view>
+    </view>
+  </block>
+</view>
+<bottom-action status="{{file ? (hasText ? 'PDF与' + watermarkCount + '条文字已就绪' : '已选择PDF') : '尚未选择PDF'}}" hint="{{file && hasText ? '应用到全部页面' : '请输入水印文字'}}" button-text="确认提交" disabled="{{!file || !hasText}}" loading="{{loading}}" bind:submit="submit" />

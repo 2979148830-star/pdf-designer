@@ -1,0 +1,2 @@
+<tool-header title="页面拼版" />
+<view class="layout-shell"><view class="white-card layout-card"><view class="between"><text class="card-title">拼版布局</text><text class="option-value" bindtap="chooseLayout">{{layout}} ›</text></view></view></view><upload-workflow tool-key="page-merge" params="{{params}}" compact-top="{{true}}" />

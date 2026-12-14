@@ -1,0 +1,2 @@
+<tool-header title="OCR文字识别" />
+<upload-workflow tool-key="ocr-pdf" />

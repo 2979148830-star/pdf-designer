@@ -1,0 +1,25 @@
+.bottom-action {
+  position: fixed; right: 16rpx; bottom: 0; left: 16rpx; z-index: 90;
+  padding: 18rpx 24rpx calc(20rpx + constant(safe-area-inset-bottom));
+  padding: 18rpx 24rpx calc(20rpx + env(safe-area-inset-bottom));
+  border: 1rpx solid #e2e8f4; border-bottom: 0; border-radius: 30rpx 30rpx 0 0; background: rgba(255,255,255,.98);
+  box-shadow: 0 -14rpx 34rpx rgba(53,71,127,.1);
+}
+.upload-progress-panel { margin: 0 0 16rpx; padding: 14rpx 16rpx 12rpx; border-radius: 18rpx; background: #f3f6ff; }
+.upload-progress-head { display: flex; align-items: center; justify-content: space-between; gap: 16rpx; margin-bottom: 10rpx; color: #64759a; font-size: 22rpx; }
+.upload-progress-stage { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.upload-progress-percent { flex: none; color: #4c73ff; font-weight: 800; }
+.upload-progress-track { height: 10rpx; overflow: hidden; border-radius: 999rpx; background: #dce5fb; }
+.upload-progress-value { height: 100%; min-width: 0; border-radius: inherit; background: linear-gradient(90deg, #5f8bff, #4f63ee); transition: width .2s ease; }
+.status-row { display: flex; justify-content: space-between; gap: 20rpx; margin-bottom: 16rpx; color: #8797b0; font-size: 24rpx; }
+.status-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.status-main { color: #5d6c84; font-weight: 650; }
+.status-hint { text-align: right; }
+.main-button {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 94rpx; margin: 0; border-radius: 27rpx;
+  background: linear-gradient(90deg, #4f7fff, #4058e9); color: #fff;
+  font-size: 31rpx; font-weight: 800; line-height: 94rpx;
+  box-shadow: 0 12rpx 28rpx rgba(76,115,255,.24);
+}
+.main-button.disabled { border: 1rpx solid #ccd6e8; background: #dde4f1; color: #8998b0; box-shadow: none; }

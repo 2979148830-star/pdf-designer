@@ -1,0 +1,13 @@
+<view class="section-card {{group.key}}" style="{{backgroundTheme.style}}">
+  <image wx:if="{{backgroundTheme.image}}" class="section-background" src="{{backgroundTheme.image}}" mode="aspectFill" aria-hidden="true" />
+  <view class="section-head">
+    <view class="section-title">
+      <view class="section-mark {{group.color}}"><image class="section-mark-icon" src="{{group.icon}}" mode="aspectFit" aria-hidden="true" /></view>
+      <text>{{group.title}}</text>
+    </view>
+    <text class="badge">{{group.tools.length}}项</text>
+  </view>
+  <view class="tool-grid">
+    <tool-card wx:for="{{group.tools}}" wx:key="key" tool="{{item}}" color="{{group.color}}" bind:select="handleSelect" />
+  </view>
+</view>

@@ -1,0 +1,19 @@
+.feedback-success-page { min-height:100vh; box-sizing:border-box; padding:28rpx 26rpx calc(54rpx + constant(safe-area-inset-bottom)); padding:28rpx 26rpx calc(54rpx + env(safe-area-inset-bottom)); background:radial-gradient(circle at 88% 8%,rgba(119,86,242,.1),transparent 27%),linear-gradient(180deg,#e3e9ff,#f7f9ff); }
+.success-card { margin-top:10rpx; padding:48rpx 30rpx 46rpx; border:1rpx solid #e2e8f4; border-radius:34rpx; background:#fff; text-align:center; box-shadow:0 12rpx 32rpx rgba(72,99,186,.08); }
+.success-icon { display:flex; align-items:center; justify-content:center; width:112rpx; height:112rpx; margin:0 auto; border-radius:50%; background:#e5faee; color:#10a760; font-size:66rpx; font-weight:850; }
+.success-title { display:block; margin-top:22rpx; color:#253550; font-size:35rpx; font-weight:850; }
+.success-copy,.success-thanks { display:block; color:#8b9ab1; font-size:23rpx; line-height:1.6; }
+.success-copy { margin-top:12rpx; }
+.feedback-id { display:block; margin-top:14rpx; color:#4c73ff; font-size:34rpx; font-weight:850; letter-spacing:1rpx; }
+.feedback-guide { margin-top:28rpx; padding:24rpx 22rpx; border:1rpx solid #dce7ff; border-radius:22rpx; background:linear-gradient(135deg,#f5f8ff,#edf3ff); text-align:left; }
+.feedback-guide-title { display:block; color:#344a78; font-size:24rpx; font-weight:800; }
+.feedback-guide-copy { display:block; margin-top:10rpx; color:#7182a2; font-size:22rpx; line-height:1.65; }
+.author-contact { display:flex; align-items:center; justify-content:space-between; gap:18rpx; margin-top:18rpx; padding-top:16rpx; border-top:1rpx solid #dce6f7; }
+.author-info { flex:1; min-width:0; }
+.author-label,.wechat-id { display:block; }
+.author-label { color:#7e8da9; font-size:21rpx; }
+.wechat-id { margin-top:5rpx; color:#4c73ff; font-size:25rpx; font-weight:800; letter-spacing:.5rpx; }
+.copy-button { display:flex; align-items:center; justify-content:center; flex:0 0 112rpx; width:112rpx; height:52rpx; border:1rpx solid #cddaff; border-radius:999rpx; background:#edf3ff; color:#4c73ff; font-size:21rpx; font-weight:750; box-shadow:0 5rpx 12rpx rgba(76,115,255,.1); }
+.copy-button-hover { background:#dfe8ff; transform:scale(.96); }
+.success-thanks { margin-top:22rpx; }
+.continue-button { width:300rpx; margin:32rpx auto 0; border-radius:22rpx; background:linear-gradient(90deg,#4f7fff,#4058e9); color:#fff; font-size:25rpx; font-weight:750; line-height:74rpx; box-shadow:0 12rpx 28rpx rgba(76,115,255,.22); }

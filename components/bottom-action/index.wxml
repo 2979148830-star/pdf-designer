@@ -1,0 +1,8 @@
+<view class="bottom-action">
+  <view wx:if="{{loading && uploadProgress >= 0}}" class="upload-progress-panel">
+    <view class="upload-progress-head"><text class="upload-progress-stage">{{uploadStage || '正在上传文件'}}</text><text class="upload-progress-percent">{{uploadProgress}}%</text></view>
+    <view class="upload-progress-track"><view class="upload-progress-value" style="width: {{uploadProgress}}%;"></view></view>
+  </view>
+  <view class="status-row"><text class="status-text status-main">{{status}}</text><text class="status-text status-hint">{{hint}}</text></view>
+  <button class="main-button {{disabled || loading || preparationLocked ? 'disabled' : ''}}" disabled="{{disabled || loading || preparationLocked}}" loading="{{loading}}" catchtap="handleSubmit">{{loading ? '处理中…' : (preparationLocked ? '正在准备文件…' : buttonText)}}</button>
+</view>

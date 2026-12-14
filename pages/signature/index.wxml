@@ -1,0 +1,36 @@
+<tool-header title="手写签名" />
+<view class="page-shell signature-shell">
+  <view class="info-card"><view class="info-icon">i</view><text>上传 PDF 和多张签名图片。图片会先经<text class="em">微信内容安全检测</text>，通过后可分别拖动、缩放和旋转。</text></view>
+  <upload-box wx:if="{{!file}}" title="选择需要签名的PDF" tags="{{['PDF','可拖动定位','最大50MB']}}" bind:choose="choosePdfFile" />
+  <block wx:else>
+    <file-card file="{{file}}" pages="{{file.pageCount}}" replaceable bind:replace="choosePdfFile" bind:remove="removePdf" />
+    <view class="white-card section-gap signature-file-card">
+      <view class="between"><view><text class="parameter-label">签名图片</text><text class="field-copy">可添加多张，分别调整位置、大小和角度</text></view><button class="mini-button primary" disabled="{{signaturePicking || signatures.length >= maxSignatures}}" bindtap="chooseSignature">{{signaturePicking ? '读取尺寸中' : (signatures.length >= maxSignatures ? '已达上限' : '+ 添加图片')}}</button></view>
+      <view wx:if="{{signatures.length}}" class="signature-file-list">
+        <view wx:for="{{signatures}}" wx:key="id" class="signature-file {{index === activeSignatureIndex ? 'active' : ''}}" data-index="{{index}}" bindtap="selectSignature">
+          <image src="{{item.path}}" mode="aspectFit" /><view><text>签名 {{index + 1}} · {{item.name}}</text><text>{{item.sizeText}} · 旋转 {{item.rotation}}°</text></view><text class="remove-signature" aria-role="button" data-index="{{index}}" catchtap="removeSignature">移除</text>
+        </view>
+      </view>
+      <view wx:else class="signature-empty" aria-role="button" bindtap="chooseSignature"><text>选择签名图片</text><text>支持 PNG、JPG，提交前进行安全检测</text></view>
+    </view>
+    <view wx:if="{{signatures.length && activeSignature}}" class="white-card section-gap preview-card">
+      <view class="between preview-head"><view><text class="parameter-label">拖动定位</text><text class="field-copy">签名可在白色页面内自由移动</text></view><text class="pill">第 {{activePage}} 页</text></view>
+      <movable-area class="signature-canvas">
+        <page-preview wx:if="{{previewUrl}}" class="pdf-page" src="{{previewUrl}}" mode="scaleToFill" />
+        <view wx:else class="pdf-page page-placeholder"><text>PDF</text><text>第 {{activePage}} 页</text></view>
+        <movable-view wx:for="{{signatures}}" wx:key="id" class="signature-layer {{index === activeSignatureIndex ? 'active' : ''}}" direction="all" x="{{item.x}}" y="{{item.y}}" style="width:{{item.width}}rpx;height:{{item.height}}rpx;" data-index="{{index}}" bindtap="selectSignature" bindchange="moveSignature"><view class="signature-rotated" style="transform:rotate({{item.rotation}}deg) scale({{item.previewScale}});"><image src="{{item.path}}" mode="aspectFit" /></view><text class="signature-index">{{index + 1}}</text></movable-view>
+      </movable-area>
+      <view class="page-nav"><button disabled="{{activePage <= 1}}" data-step="-1" bindtap="changePage">上一页</button><text>{{activePage}} / {{file.pageCount || 1}}</text><button disabled="{{activePage >= (file.pageCount || 1)}}" data-step="1" bindtap="changePage">下一页</button></view>
+    </view>
+    <view wx:if="{{activeSignature}}" class="white-card section-gap signature-settings">
+      <view class="between"><text class="parameter-label">签署页面</text><view class="scope-switch"><text class="{{scope === 'current' ? 'active' : ''}}" data-scope="current" bindtap="setScope">当前页</text><text class="{{scope === 'all' ? 'active' : ''}}" data-scope="all" bindtap="setScope">全部页面</text></view></view>
+      <view class="between size-head"><text>签名 {{activeSignatureIndex + 1}} 大小</text><text>{{activeSignature.width}}rpx</text></view>
+      <slider min="{{minSignatureWidth}}" max="360" value="{{activeSignature.width}}" activeColor="#4C73FF" bindchanging="changeSize" bindchange="changeSize" />
+      <view class="between size-head rotation-head"><text>旋转角度</text><text>{{activeSignature.rotation}}°</text></view>
+      <slider min="-180" max="180" step="5" value="{{activeSignature.rotation}}" activeColor="#4C73FF" bindchanging="changeRotation" bindchange="changeRotation" />
+      <view class="rotation-actions"><button data-step="-15" bindtap="rotateSignature">逆时针15°</button><button bindtap="resetRotation">恢复0°</button><button data-step="15" bindtap="rotateSignature">顺时针15°</button></view>
+      <view class="signature-tip">{{scope === 'all' ? '当前签名会以相同位置添加到全部页面' : '当前签名只会添加到第 ' + activePage + ' 页'}}；提交时共写入 {{signatures.length}} 个签名</view>
+    </view>
+  </block>
+</view>
+<bottom-action status="{{file ? (signatures.length ? 'PDF与' + signatures.length + '个签名已选择' : '已选择PDF') : '尚未选择PDF'}}" hint="{{signaturePicking ? '正在读取图片尺寸' : (signatures.length ? (scope === 'all' ? '将签署全部页面' : '将签署第 ' + activePage + ' 页') : '请添加签名图片')}}" button-text="确认签名" disabled="{{!file || !signatures.length || signaturePicking}}" loading="{{loading}}" bind:submit="submit" />

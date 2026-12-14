@@ -1,0 +1,52 @@
+<tool-header title="处理结果" />
+<view class="result-page">
+  <view class="result-hero">
+    <view class="success-icon">✓</view>
+    <text class="hero-title">已处理完成</text>
+    <text class="hero-subtitle" wx:if="{{files.length}}">已生成 {{files.length}} 个结果文件</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="state-card">
+    <text class="state-title">正在加载结果</text>
+    <text class="state-copy">文件已经处理完成，请稍候…</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="state-card error-card">
+    <text class="state-title">结果加载失败</text>
+    <text class="state-copy">{{error}}</text>
+    <button class="retry-button" bindtap="loadResult">重新加载</button>
+  </view>
+
+  <view wx:else class="result-content">
+    <view class="result-summary">
+      <view>
+        <text class="summary-title">{{task.toolName || '处理结果'}}</text>
+        <text class="summary-source">{{task.sourceFileName || task.sourceName}}</text>
+      </view>
+      <text class="result-count">{{files.length}} 个文件</text>
+    </view>
+
+    <view class="file-list">
+      <view wx:if="{{rewardAdEnabled}}" class="export-notice">每次打开文件前，需完整观看一段激励视频。</view>
+      <view wx:for="{{files}}" wx:key="index" class="result-file" aria-label="结果文件：{{item.name}}">
+        <view class="file-head">
+          <view class="file-type">{{item.typeLabel}}</view>
+          <view class="file-main">
+            <text class="file-name">{{item.name}}</text>
+            <text class="file-meta">{{item.sizeText}}<text wx:if="{{item.pageCount}}"> · {{item.pageCount}} 页</text></text>
+          </view>
+          <button class="file-open-button" data-index="{{index}}" disabled="{{busyIndex >= 0}}" loading="{{busyIndex === index && busyAction === 'open'}}" aria-label="打开{{item.name}}" bindtap="openFile">打开</button>
+          <button wx:if="{{item.isImage}}" class="file-open-button" data-index="{{index}}" disabled="{{busyIndex >= 0}}" bindtap="saveOne">保存</button>
+        </view>
+      </view>
+    </view>
+
+    <button wx:if="{{files.length > 1}}" class="save-all" disabled="{{busyIndex >= 0}}" loading="{{busyAction === 'saveAll'}}" bindtap="saveAll">缓存全部 {{files.length}} 个文件</button>
+    <view class="export-notice"><text>保存说明</text><text>保存到手机：打开文件后点击右上角“…”导出，或选择“用其他应用打开”。</text></view>
+    <view class="expire-notice">结果将在 24 小时后自动删除，请及时保存。</view>
+    <view class="footer-actions">
+      <button bindtap="openFiles">查看历史记录</button>
+      <button class="home-button" bindtap="goHome">返回首页</button>
+    </view>
+  </view>
+</view>

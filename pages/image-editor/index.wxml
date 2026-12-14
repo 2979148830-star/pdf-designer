@@ -1,0 +1,49 @@
+<tool-header title="{{tool.name || '图片处理'}}" />
+<view class="editor-page">
+  <view wx:if="{{error}}" class="error-message">{{error}}</view>
+  <block wx:if="{{tool}}">
+    <view class="editor-intro"><view class="intro-icon"><image src="{{tool.icon}}" mode="aspectFit" /></view><view><text class="intro-title">{{tool.name}}</text><text class="intro-copy">{{tool.description}}</text></view></view>
+    <view class="editor-card">
+      <view class="card-head"><text>选择图片</text><text class="card-meta">{{tool.batch ? '最多20张' : '单张处理'}} · 单张10MB</text></view>
+      <view class="pick-actions"><button disabled="{{picking || loading}}" data-source="album" bindtap="pickFiles">{{picking ? '读取图片中…' : files.length ? '继续添加 / 更换' : '从相册选择'}}</button><button class="secondary" disabled="{{picking || loading}}" data-source="chat" bindtap="pickFiles">从聊天选择</button></view>
+      <text class="small-hint">使用原图上传，支持JPG、PNG、WEBP；图片上传后进行内容安全检测。</text>
+      <view wx:if="{{files.length}}" class="source-list"><view wx:for="{{files}}" wx:key="id" class="source-item {{activeIndex === index ? 'source-active' : ''}}"><image src="{{item.path}}" mode="aspectFill" data-index="{{index}}" bindtap="selectFile" /><view class="source-main" data-index="{{index}}" bindtap="selectFile"><text>{{item.name}}</text><text>{{item.metadataPending ? '正在读取尺寸' : item.width + '×' + item.height}} · {{item.sizeText}}</text></view><view class="source-actions"><button wx:if="{{tool.key === 'image-stitch'}}" disabled="{{loading || index === 0}}" data-index="{{index}}" data-delta="-1" bindtap="moveFile">↑</button><button wx:if="{{tool.key === 'image-stitch'}}" disabled="{{loading || index === files.length - 1}}" data-index="{{index}}" data-delta="1" bindtap="moveFile">↓</button><button disabled="{{loading}}" data-index="{{index}}" bindtap="removeFile" aria-label="移除图片">×</button></view></view></view>
+    </view>
+    <view wx:if="{{activeFile}}" class="editor-card preview-card">
+      <view class="card-head"><text>{{maskTool || cropTool ? '编辑区域' : '图片预览'}}</text><text class="card-meta">{{activeIndex + 1}} / {{files.length}}</text></view>
+      <view class="stage-wrap"><view id="image-stage" class="image-stage" style="width:{{stageWidth}}rpx;height:{{stageHeight}}rpx;" bindtouchstart="touchStart" catchtouchmove="touchMove" bindtouchend="touchEnd" bindtouchcancel="touchEnd">
+        <image class="original-image" src="{{activeFile.path}}" mode="{{activeFile.metadataPending ? 'aspectFit' : 'scaleToFill'}}" style="{{previewStyle}}" bindload="measureStage" />
+        <view wx:if="{{!activeFile.metadataPending && (cropTool || (maskTool && editMode === 'box'))}}" class="crop-outline" style="{{cropStyle}}"><text>{{cropTool ? '保留区域' : '待加入选区'}}</text></view>
+        <view wx:for="{{regionViews}}" wx:key="index" class="mask-box" style="{{item.style}}"><text>{{item.index + 1}}</text></view>
+        <view wx:for="{{paintViews}}" wx:key="id" class="paint-segment" style="{{item.style}}"></view>
+        <view wx:if="{{markTool && params.watermarkType !== 'image'}}" class="text-overlay" style="{{overlayStyle}}">{{params.text}}</view>
+        <image wx:if="{{markTool && params.watermarkType === 'image' && watermarkFile}}" class="watermark-overlay" src="{{watermarkFile.path}}" mode="widthFix" style="{{overlayStyle}}width:{{params.markWidth}}%;" />
+      </view></view>
+      <text class="small-hint">{{maskTool ? '涂抹或框选要处理的区域；粉色表示已加入的区域。' : cropTool ? '在图片上拖动框选，或使用下方参数精确调整。' : markTool || tool.key === 'image-rotate' || tool.key === 'image-filter' ? '预览为效果示意，最终效果以输出图片为准。' : '预览原图，处理完成后可查看并保存结果。'}}</text>
+      <block wx:if="{{maskTool}}">
+        <view class="mode-tabs"><button class="{{editMode === 'box' ? 'chosen' : ''}}" data-mode="box" bindtap="setMode">框选区域</button><button class="{{editMode === 'brush' ? 'chosen' : ''}}" data-mode="brush" bindtap="setMode">涂抹笔</button></view>
+        <view wx:if="{{editMode === 'brush'}}" class="field"><view class="field-head"><text>笔刷大小</text><text>{{brushSize}}%</text></view><slider min="1" max="20" value="{{brushSize}}" bindchange="changeBrush" activeColor="#7964dc" /></view>
+        <view class="mask-actions"><button wx:if="{{editMode === 'box'}}" bindtap="addRegion" disabled="{{loading}}">加入选区</button><button bindtap="undoMask" disabled="{{loading}}">撤销{{editMode === 'box' ? '选区' : '笔画'}}</button><button bindtap="clearMask" disabled="{{loading}}">清空</button></view>
+        <text class="small-hint">已加入 {{regions.length}} 个选区、{{strokes.length}} 条笔画</text>
+      </block>
+      <view wx:if="{{cropTool}}" class="ratio-actions"><button data-ratio="0" bindtap="setRatio">原图</button><button data-ratio="1" bindtap="setRatio">1:1</button><button data-ratio="1.333333" bindtap="setRatio">4:3</button><button data-ratio=".75" bindtap="setRatio">3:4</button><button data-ratio="1.777778" bindtap="setRatio">16:9</button></view>
+      <view wx:if="{{cropTool || (maskTool && editMode === 'box')}}" class="region-fields"><view wx:for="{{regionFields}}" wx:key="key" class="region-field"><view><text>{{item.label}}</text><text>{{item.value}}%</text></view><slider min="{{item.key === 'width' || item.key === 'height' ? 1 : 0}}" max="{{item.key === 'x' || item.key === 'y' ? 99 : 100}}" value="{{item.value}}" data-key="{{item.key}}" bindchanging="changeRegion" bindchange="changeRegion" activeColor="#7964dc" /></view></view>
+    </view>
+    <view wx:if="{{fields.length}}" class="editor-card settings-card">
+      <view class="card-head"><text>处理设置</text><text class="card-meta">{{tool.batch ? '应用于全部原图' : '自定义效果'}}</text></view>
+      <view wx:for="{{fields}}" wx:key="key" class="field">
+        <view class="field-head"><text>{{item.label}}</text><text wx:if="{{item.type === 'slider'}}">{{item.value}}{{item.unit}}</text><switch wx:if="{{item.type === 'switch'}}" checked="{{item.value}}" disabled="{{loading}}" data-key="{{item.key}}" bindchange="changeField" color="#7964dc" /></view>
+        <slider wx:if="{{item.type === 'slider'}}" min="{{item.min}}" max="{{item.max}}" value="{{item.value}}" disabled="{{loading}}" data-key="{{item.key}}" bindchanging="changeField" bindchange="changeField" activeColor="#7964dc" />
+        <picker wx:elif="{{item.type === 'select'}}" range="{{item.labels}}" value="{{item.selectedIndex}}" disabled="{{loading}}" data-key="{{item.key}}" bindchange="changeField"><view class="field-picker">{{item.labels[item.selectedIndex]}}<text>›</text></view></picker>
+        <input wx:elif="{{item.type === 'number'}}" type="number" value="{{item.value}}" disabled="{{loading}}" data-key="{{item.key}}" bindinput="changeField" />
+        <textarea wx:elif="{{item.key === 'text'}}" value="{{item.value}}" maxlength="{{item.maxlength}}" disabled="{{loading}}" auto-height="true" data-key="{{item.key}}" bindinput="changeField" placeholder="请输入文字内容" />
+        <input wx:elif="{{item.type === 'text'}}" value="{{item.value}}" maxlength="{{item.maxlength}}" disabled="{{loading}}" data-key="{{item.key}}" bindinput="changeField" />
+        <view wx:if="{{item.type === 'text' && (item.key === 'color' || item.key === 'background')}}" class="color-swatches"><view wx:for="{{colors}}" wx:for-item="swatch" wx:key="*this" style="background:{{swatch}};" data-key="{{item.key}}" data-color="{{swatch}}" bindtap="chooseColor" aria-label="{{swatch}}"></view></view>
+      </view>
+      <view wx:if="{{tool.key === 'image-watermark' && params.watermarkType === 'image'}}" class="watermark-upload"><button disabled="{{picking || loading}}" data-mark="true" bindtap="pickFiles">{{watermarkFile ? '更换水印图片' : '选择水印图片'}}</button><image wx:if="{{watermarkFile}}" src="{{watermarkFile.path}}" mode="aspectFit" /></view>
+    </view>
+    <text class="editor-footer">结果保留24小时 · 原图不会被覆盖</text>
+    <bottom-action status="{{files.length ? '已选择 ' + files.length + ' 张原图' : '请先选择图片'}}" hint="{{tool.batch ? '支持批量处理' : '单张精细处理'}}" button-text="开始{{tool.name}}" disabled="{{!files.length || picking}}" loading="{{loading}}" upload-progress="{{uploadProgress}}" upload-stage="{{uploadStage}}" bind:submit="submit" />
+  </block>
+  <button wx:else bindtap="openImages">返回图片页</button>
+</view>

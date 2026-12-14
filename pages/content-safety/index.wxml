@@ -1,0 +1,24 @@
+<tool-header title="内容安全" />
+<view class="page-shell safety-page">
+  <view class="status-card {{configured ? 'ready' : ''}}">
+    <view class="status-mark">{{configured ? '✓' : (loading ? '…' : '!')}}</view>
+    <view><text class="status-title">{{statusText}}</text><text class="status-copy">请遵守使用规则，勿提交违规内容。</text></view>
+  </view>
+
+  <view class="white-card section-gap">
+    <text class="section-title">适用功能</text>
+    <view wx:for="{{checks}}" wx:key="name" class="check-row">
+      <view class="check-name"><text>{{item.type}}</text></view>
+      <text class="check-detail">{{item.detail}}</text>
+    </view>
+  </view>
+
+  <view class="white-card section-gap policy-card">
+    <text class="section-title">处理规则</text>
+    <view class="policy-row"><text>✓</text><text>图片先检测、后转换；检测中或检测失败时，“开始转换”按钮不可用。</text></view>
+    <view class="policy-row"><text>✓</text><text>内容含违规信息时会被拦截；后续发现违规的处理结果也将不可用。</text></view>
+    <view class="policy-row"><text>✓</text><text>源文件与结果仅本人可见，并在 24 小时后自动删除。</text></view>
+  </view>
+
+  <button class="verify-button" bindtap="openImageCheck">打开图片转PDF</button>
+</view>

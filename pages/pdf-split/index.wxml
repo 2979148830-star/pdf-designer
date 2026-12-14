@@ -1,0 +1,16 @@
+<tool-header title="PDF拆分" />
+<view class="page-shell">
+  <view class="info-card"><view class="info-icon">i</view><text>在页面之间<text class="em">插入分割线</text>，分割线之间的页面将合并为一个输出文件。</text></view>
+  <upload-box wx:if="{{!file}}" tags="{{['PDF','最大50MB']}}" bind:choose="choose" />
+  <block wx:else>
+    <file-card file="{{file}}" pages="{{totalPages}}" replaceable bind:replace="choose" bind:remove="remove" />
+    <view class="split-summary section-gap">
+      <view class="between"><text class="card-title primary-text">将被拆分为</text><text class="pill">{{sections.length}} 个文件</text></view>
+      <view class="range-list"><text wx:for="{{sections}}" wx:key="label" class="range">文件{{index + 1}}：{{item.label}}</text></view>
+      <button class="clear-button" bindtap="clearSplits">清空分割</button>
+      <text class="tip">点击页面卡片，在该页之后插入或移除分割线。</text>
+    </view>
+    <view class="white-card section-gap"><view class="between grid-head"><text>第 1 - {{totalPages}} 页</text><text class="primary-text">点击页面插入分割线</text></view><view class="page-grid"><page-thumbnail wx:for="{{pages}}" wx:key="number" page="{{item}}" split-after="{{item.splitAfter}}" bind:select="toggleSplit" /></view></view>
+  </block>
+</view>
+<bottom-action status="{{splitPoints.length ? '已设置 ' + splitPoints.length + ' 条分割线' : '尚未设置分割线'}}" hint="{{splitPoints.length ? '将生成 ' + sections.length + ' 个文件' : '请至少插入1个分割线'}}" button-text="开始拆分" disabled="{{!splitPoints.length}}" loading="{{loading}}" bind:submit="submit" />

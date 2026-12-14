@@ -1,0 +1,92 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/images/index",
+    "pages/image-editor/index",
+    "pages/files/index",
+    "pages/help/index",
+    "pages/help-list/index",
+    "pages/help-detail/index",
+    "pages/feedback/index",
+    "pages/feedback-success/index",
+    "pages/profile/index",
+    "pages/appearance/index",
+    "pages/content-safety/index",
+    "pages/task-detail/index",
+    "pages/result/index",
+    "pages/word-to-pdf/index",
+    "pages/pdf-to-word/index",
+    "pages/image-to-pdf/index",
+    "pages/pdf-to-image/index",
+    "pages/excel-to-pdf/index",
+    "pages/ppt-to-pdf/index",
+    "pages/pdf-merge/index",
+    "pages/pdf-split/index",
+    "pages/extract-pages/index",
+    "pages/delete-pages/index",
+    "pages/compress-pdf/index",
+    "pages/page-width/index",
+    "pages/page-sort/index",
+    "pages/page-merge/index",
+    "pages/page-split/index",
+    "pages/page-crop/index",
+    "pages/page-rotate/index",
+    "pages/text-watermark/index",
+    "pages/watermark/index",
+    "pages/page-decoration/index",
+    "pages/signature/index",
+    "pages/pdf-encrypt/index",
+    "pages/pdf-decrypt/index",
+    "pages/change-password/index",
+    "pages/pdf-permissions/index",
+    "pages/clear-metadata/index",
+    "pages/pdf-to-long-image/index",
+    "pages/pdf-to-a4/index",
+    "pages/insert-blank-pages/index",
+    "pages/duplicate-pages/index",
+    "pages/ocr-pdf/index",
+    "pages/searchable-pdf/index",
+    "pages/extract-text/index"
+  ],
+  "window": {
+    "backgroundColor": "#E3E9FF",
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "万能PDF工具箱"
+  },
+  "usingComponents": {
+    "tool-header": "/components/tool-header/index",
+    "page-preview": "/components/page-preview/index"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#98A7C0",
+    "selectedColor": "#4C73FF",
+    "backgroundColor": "#FFFFFF",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/images/index",
+        "text": "图片"
+      },
+      {
+        "pagePath": "pages/files/index",
+        "text": "文件"
+      },
+      {
+        "pagePath": "pages/help/index",
+        "text": "帮助"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

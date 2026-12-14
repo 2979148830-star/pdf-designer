@@ -1,0 +1,17 @@
+<tool-header title="反馈提交成功" />
+<view class="feedback-success-page">
+  <view class="success-card">
+    <view class="success-icon">✓</view>
+    <text class="success-title">感谢你的反馈</text>
+    <text class="success-copy">你的反馈已提交，反馈编号为</text>
+    <text class="feedback-id" selectable="true">{{feedbackId}}</text>
+
+    <view class="feedback-guide">
+      <text class="feedback-guide-title">反馈处理说明</text>
+      <text class="feedback-guide-copy">我们会根据问题描述排查并改进。请保留反馈编号，便于后续核对。</text>
+    </view>
+
+    <text class="success-thanks">感谢你的反馈，我们会持续改进。</text>
+    <button class="continue-button" bindtap="backToFeedback">继续提交反馈</button>
+  </view>
+</view>

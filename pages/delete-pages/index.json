@@ -1,0 +1,1 @@
+{ "navigationStyle": "custom", "navigationBarTitleText": "删除页面", "usingComponents": { "page-selector-workflow": "/components/page-selector-workflow/index" } }

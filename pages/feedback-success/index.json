@@ -1,0 +1,7 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "反馈提交成功",
+  "usingComponents": {
+    "tool-header": "/components/tool-header/index"
+  }
+}

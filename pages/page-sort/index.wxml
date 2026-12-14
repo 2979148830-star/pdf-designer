@@ -1,0 +1,11 @@
+<tool-header title="调整页面顺序" />
+<view class="page-shell">
+  <view class="info-card"><view class="info-icon">i</view><text>长按页面缩略图调整顺序，也可使用快速/批量排序。</text></view>
+  <upload-box wx:if="{{!file}}" tags="{{['PDF','最大50MB']}}" bind:choose="choose" />
+  <block wx:else>
+    <file-card file="{{file}}" pages="{{pages.length}}" replaceable bind:replace="choose" bind:remove="remove" />
+    <view class="white-card section-gap result-card"><view class="between"><text class="card-title primary-text">排序结果</text><text class="pill">共 {{pages.length}} 页</text></view><text class="result-text">{{resultText}}</text><view class="sort-buttons"><button class="mini-button primary" bindtap="quickSort">快速/批量排序</button><button class="mini-button" bindtap="reset">重置</button></view></view>
+    <view class="white-card section-gap"><view class="between thumb-head"><text>页面顺序</text><text class="primary-text">长按缩略图排序</text></view><view class="page-grid"><page-thumbnail wx:for="{{pages}}" wx:key="number" page="{{item}}" bind:longpress="longSort" /></view></view>
+  </block>
+</view>
+<bottom-action status="{{file ? '共 ' + pages.length + ' 页' : '尚未选择文件'}}" hint="{{file ? '即将按当前顺序处理' : '请先选择PDF'}}" button-text="开始排序" disabled="{{!file}}" loading="{{loading}}" bind:submit="submit" />

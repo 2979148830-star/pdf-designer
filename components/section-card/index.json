@@ -1,0 +1,4 @@
+{
+  "component": true,
+  "usingComponents": { "tool-card": "/components/tool-card/index" }
+}

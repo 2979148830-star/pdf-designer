@@ -1,0 +1,39 @@
+<view wx:if="{{styleNoticeVisible}}" class="style-notice-overlay" catchtouchmove="stopStyleNoticeTouch">
+  <view class="style-notice-card" aria-role="dialog" aria-label="新增风格自定义功能">
+    <view class="style-notice-art"><view></view><view></view><view></view></view>
+    <text class="style-notice-tag">新功能上线</text>
+    <text class="style-notice-title">让背景，更像你。</text>
+    <text class="style-notice-copy">新增风格自定义功能，可在“我的”页中搭配自己的背景风格。如果没有自己喜欢的，可联系作者增加哈～</text>
+    <button class="style-notice-primary" bindtap="openStyleSettings">去搭配我的风格</button>
+    <button class="style-notice-dismiss" bindtap="closeStyleNotice">我知道了</button>
+  </view>
+</view>
+<view class="home-page {{pageTheme.active ? 'custom-page-theme' : ''}}" style="{{pageTheme.style}}">
+  <image wx:if="{{pageTheme.image}}" class="page-theme-image" src="{{pageTheme.image}}" mode="aspectFill" aria-hidden="true" />
+  <view class="hero">
+    <view class="hero-glow one"></view><view class="hero-glow two"></view>
+    <view class="brand-row">
+      <view class="brand-icon-frame"><image class="brand-icon" src="/assets/images/app-icon.png" mode="aspectFill" aria-label="万能PDF工具箱图标" /></view>
+      <view class="brand-copy"><text class="brand-name">万能PDF工具箱</text><text class="brand-subtitle">转换 · 编辑 · 一站式 · 自由组合</text></view>
+    </view>
+    <view class="tool-search">
+      <input class="search-input" value="{{keyword}}" placeholder="搜索工具，例如 PDF 合并、文字水印" confirm-type="search" bindinput="searchTools" />
+      <text wx:if="{{keyword}}" class="clear-search" aria-role="button" aria-label="清除搜索" bindtap="clearSearch">清除</text>
+    </view>
+  </view>
+  <ad-slot wx:if="{{adsEnabled}}" ad-type="homeNativeAd" />
+  <view wx:if="{{!keyword && recentTools.length}}" class="recent-card theme-card-surface" style="{{cardThemes.recent.style}}">
+    <image wx:if="{{cardThemes.recent.image}}" class="theme-card-image" src="{{cardThemes.recent.image}}" mode="aspectFill" aria-hidden="true" />
+    <view class="recent-head"><view><text class="recent-title">最近使用</text><text class="recent-subtitle">快速继续上次的操作</text></view><text class="recent-count">{{recentTools.length}} 项</text></view>
+    <view class="recent-grid"><tool-card wx:for="{{recentTools}}" wx:key="key" tool="{{item}}" color="{{item.color}}" bind:select="openTool" /></view>
+  </view>
+  <view wx:if="{{keyword}}" class="search-summary"><text>搜索结果</text><text>{{matchedCount}} 项</text></view>
+  <view class="section-list">
+    <section-card wx:for="{{visibleGroups}}" wx:key="key" group="{{item}}" background-theme="{{cardThemes[item.key] || emptyTheme}}" bind:select="openTool" />
+    <view wx:if="{{keyword && !matchedCount}}" class="search-empty">
+      <text class="search-empty-title">没有找到相关工具</text>
+      <text class="search-empty-copy">可以试试“PDF”“页面”或“水印”</text>
+      <button bindtap="clearSearch">查看全部工具</button>
+    </view>
+  </view>
+</view>

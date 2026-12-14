@@ -1,0 +1,56 @@
+<view class="page-top-safe-mask" style="height:{{topScrolled ? safeNavigationHeight : safeTopHeight}}px;" aria-hidden="true"></view>
+<view class="profile-page {{pageTheme.active ? 'custom-page-theme' : ''}}" style="{{pageTheme.style}}">
+  <image wx:if="{{pageTheme.image}}" class="page-theme-image" src="{{pageTheme.image}}" mode="aspectFill" aria-hidden="true" />
+  <view class="profile-hero"><view class="app-icon-frame"><image class="app-icon" src="/assets/images/app-icon.png" mode="aspectFill" aria-label="万能PDF工具箱图标" /></view><text class="brand">万能PDF工具箱</text><text class="subtitle">PDF与图片，一站式处理</text></view>
+  <view class="profile-content">
+    <view class="profile-stats">
+      <view><text class="stat-value">{{toolCount}}</text><text class="stat-label">项工具</text></view>
+      <view><text class="stat-value stat-limits">50 / 10MB</text><text class="stat-label">PDF / 图片上限</text></view>
+      <view><text class="stat-value">24h</text><text class="stat-label">自动清理</text></view>
+    </view>
+    <view class="menu-card">
+      <view class="menu-item" aria-role="button" aria-label="图片处理，进入图片工具" bindtap="openImages"><view class="menu-icon violet">图片</view><view class="menu-copy"><text>图片处理</text><text>{{imageToolCount}}项工具 · 压缩、修图与创作</text></view><text class="arrow">›</text></view>
+      <view class="menu-item" aria-role="button" aria-label="我的文件，查看PDF与图片处理记录" bindtap="openFiles"><view class="menu-icon blue">文件</view><view class="menu-copy"><text>我的文件</text><text>PDF与图片处理记录</text></view><text class="arrow">›</text></view>
+      <view class="menu-item" aria-role="button" aria-label="帮助中心，使用指南、常见问题和反馈" bindtap="openHelp"><view class="menu-icon green">帮助</view><view class="menu-copy"><text>帮助中心</text><text>PDF、图片与换肤指南</text></view><text class="arrow">›</text></view>
+      <view class="menu-item" aria-role="button" aria-label="内容安全，查看使用规则" bindtap="openContentSafety"><view class="menu-icon green">安全</view><view class="menu-copy"><text>内容安全</text><text>使用规则与隐私保护</text></view><text class="arrow">›</text></view>
+    </view>
+    <view class="menu-card">
+      <view class="menu-item" aria-role="button" aria-label="作者简介，了解作者与服务" bindtap="openIntroduction"><view class="menu-icon violet">作者</view><view class="menu-copy"><text>作者简介</text><text>小程序背后的故事 · 联系作者</text></view><text class="arrow">›</text></view>
+      <view class="menu-item" aria-role="button" aria-label="风格自定义，设置卡片和页面背景" bindtap="openAppearance"><view class="menu-icon orange">风格</view><view class="menu-copy"><text>风格自定义</text><text>{{styleCount}}款风格 · PDF与图片都能换肤</text></view><text class="arrow">›</text></view>
+      <view class="menu-item" aria-role="button" aria-label="关于工具箱，版本{{version}}" bindtap="about"><view class="menu-icon gray">关于</view><view class="menu-copy"><text>关于工具箱</text><text>版本 {{version}}</text></view><text class="arrow">›</text></view>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{introductionVisible}}" class="intro-overlay">
+  <view class="intro-backdrop" bindtap="closeIntroduction" catchtouchmove="stopIntroductionTouch"></view>
+  <view class="intro-card" style="top: {{introductionTop}}px; height: {{introductionHeight}}px;" aria-role="dialog" aria-label="作者简介">
+    <view class="intro-topbar" catchtouchmove="stopIntroductionTouch">
+      <text class="intro-eyebrow">作者来信 · ABOUT ME</text>
+      <button class="intro-close" size="mini" hover-class="intro-close-hover" aria-label="关闭作者简介" bindtap="closeIntroduction"><view class="intro-close-icon"></view></button>
+    </view>
+    <scroll-view class="intro-scroll" scroll-y="true" enhanced="true" show-scrollbar="false">
+      <view class="intro-hero">
+        <view class="intro-orbit"></view>
+        <view class="intro-paper"><text>PDF</text><view></view><view></view><text class="intro-paper-star">✦</text></view>
+        <text class="intro-kicker">从自己使用，到与你分享</text>
+        <text class="intro-title">一个小工具，<text>一份用心。</text></text>
+        <text class="intro-subtitle">你好，我是这个小程序的作者。</text>
+      </view>
+      <view class="intro-body">
+        <view class="intro-section-heading"><text class="intro-section-number">01</text><text>关于这个小程序</text></view>
+        <text class="intro-paragraph">这个是本人抽空做的小程序，最开始想着方便自己使用，后来由于使用的同学越来越多，为了维护服务器成本，不得不添加一些广告，实在抱歉。</text>
+        <view class="intro-thanks"><text>✦</text><text>谢谢你的理解，也谢谢每一次支持。</text></view>
+        <view class="intro-section-heading service-heading"><text class="intro-section-number">02</text><text>把你喜欢的风格，带进来</text></view>
+        <text class="intro-paragraph">风格库里还没有你喜欢的背景？可以联系我，发来你喜欢的图片，或者聊聊你想要的风格。我可以帮你增加新的风格图片，让小程序更有你的个性。</text>
+        <view class="intro-services"><view wx:for="{{serviceTags}}" wx:key="*this"><text class="intro-service-dot"></text>{{item}}</view></view>
+        <view class="intro-thanks"><text>✦</text><text>有喜欢的风格或新想法，欢迎来和我分享哈～</text></view>
+      </view>
+    </scroll-view>
+    <view wx:if="{{contactWechat}}" class="intro-contact" catchtouchmove="stopIntroductionTouch">
+      <view class="intro-contact-copy"><text>有需要的同学可以加V</text><text class="intro-wechat" user-select="true">{{contactWechat}}</text></view>
+      <button class="intro-copy-button" size="mini" bindtap="copyWechat">复制微信号 <text>↗</text></button>
+      <text class="intro-contact-note">添加微信时，请备注获取微信号的来源，例如：“小程序”。</text>
+    </view>
+  </view>
+</view>

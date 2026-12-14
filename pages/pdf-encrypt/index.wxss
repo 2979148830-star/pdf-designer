@@ -1,0 +1,8 @@
+.password-card .parameter-label { margin: 0; }
+.security-badge { padding:7rpx 14rpx;border-radius:999rpx;background:#e9fbf2;color:#198f53;font-size:21rpx;font-weight:700; }
+.password-field { display:flex;align-items:center;height:88rpx;margin-top:18rpx;padding:0 22rpx;border:2rpx solid #dfe6f3;border-radius:22rpx;background:#f8faff; }
+.password-field input { flex:1;min-width:0;height:84rpx;color:#243453;font-size:27rpx; }
+.password-field>text { flex:0 0 auto;margin-left:16rpx;color:#4c73ff;font-size:23rpx;font-weight:700; }
+.password-field .match-state { color:#98a7c0; }.password-field .match-state.ok { color:#198f53; }
+.password-rules { display:flex;gap:26rpx;margin-top:18rpx;color:#98a7c0;font-size:22rpx; }.password-rules text.ok { color:#198f53; }
+.security-note { margin-top:24rpx;padding:24rpx 26rpx;border:1rpx solid #dce6ff;border-radius:24rpx;background:#f6f9ff;color:#70809a;font-size:23rpx;line-height:1.55; }.security-note text { display:block; }.note-title { margin-bottom:6rpx;color:#344664;font-size:25rpx;font-weight:750; }

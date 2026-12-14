@@ -1,0 +1,2 @@
+<tool-header title="PDF提取文字" />
+<upload-workflow tool-key="extract-text" bind:error="handleError" />

@@ -1,0 +1,36 @@
+.section-card {
+  position: relative;
+  z-index: 0;
+  overflow: hidden;
+  margin: 0 24rpx 24rpx;
+  padding: 30rpx 24rpx 22rpx;
+  border: 1rpx solid #e3e9f8;
+  border-radius: 34rpx;
+  background: #fff;
+  box-shadow: 0 12rpx 30rpx rgba(62, 85, 156, .08);
+}
+.section-head { display: flex; align-items: center; justify-content: space-between; margin: 0 4rpx 28rpx; }
+.section-background { position:absolute; top:0; left:0; width:100%; height:100%; z-index:-1; opacity:.48; pointer-events:none; }
+.section-title { display: flex; align-items: center; gap: 16rpx; color: #111d35; font-size: 32rpx; font-weight: 800; }
+.section-mark {
+  display: flex; align-items: center; justify-content: center;
+  width: 64rpx; height: 64rpx; border-radius: 18rpx;
+  box-shadow: 0 8rpx 18rpx rgba(45, 72, 165, .14);
+}
+.section-mark-icon { width: 38rpx; height: 38rpx; }
+.section-mark.blue { background: linear-gradient(135deg, #4c7dff, #4765f2); }
+.section-mark.red { background: linear-gradient(135deg, #ff5a5f, #e92f36); }
+.section-mark.orange { background: linear-gradient(135deg, #ff9f27, #f2780d); }
+.section-mark.purple { background: linear-gradient(135deg, #9a4fff, #7038ee); }
+.section-mark.teal { background: linear-gradient(135deg, #18c4b0, #0f9d9a); }
+.section-mark.green { background: linear-gradient(135deg, #29c978, #16a866); }
+.section-card.security .section-mark { box-shadow: 0 8rpx 18rpx rgba(14, 165, 160, .18); }
+.section-card.utility .section-mark { box-shadow: 0 8rpx 18rpx rgba(25, 185, 107, .18); }
+.section-card.recognition .section-mark { box-shadow: 0 8rpx 18rpx rgba(139, 92, 246, .2); }
+.badge { min-width: 66rpx; padding: 8rpx 15rpx; border: 1rpx solid #dce7ff; border-radius: 999rpx; background: #f1f5ff; color: #5579f7; font-size: 21rpx; font-weight: 750; text-align: center; }
+.security .badge { border-color: #d5f1ec; background: #f0fbf9; color: #139c91; }
+.utility .badge { border-color: #d8f0e2; background: #f0fbf4; color: #1aa469; }
+.recognition .badge { border-color: #e7defb; background: #f7f3ff; color: #8053e8; }
+.tool-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 14rpx; }
+.section-card.recognition .tool-grid,
+.section-card.annotation .tool-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0; }

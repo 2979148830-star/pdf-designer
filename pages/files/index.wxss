@@ -1,0 +1,72 @@
+.files-page { min-height: 100vh; padding-bottom: calc(142rpx + constant(safe-area-inset-bottom)); padding-bottom: calc(142rpx + env(safe-area-inset-bottom)); background: radial-gradient(circle at 88% 9%,rgba(119,86,242,.1),transparent 26%),linear-gradient(180deg,#e3e9ff,#edf1ff); }
+.files-page.batch-mode { padding-bottom:calc(330rpx + env(safe-area-inset-bottom)); }
+.files-header { padding: calc(92rpx + constant(safe-area-inset-top)) 30rpx 58rpx; padding: calc(92rpx + env(safe-area-inset-top)) 30rpx 58rpx; border-radius: 0 0 56rpx 56rpx; background: linear-gradient(135deg,#477cf7,#704ff0); color: #fff; box-shadow:0 16rpx 34rpx rgba(69,75,192,.17); }
+.title,.subtitle { display: block; }
+.title { font-size: 39rpx; font-weight: 850; }
+.subtitle { margin-top: 7rpx; color: rgba(255,255,255,.84); font-size: 25rpx; }
+.notice { display: flex; align-items: center; gap: 16rpx; margin: -30rpx 26rpx 22rpx; padding: 23rpx 24rpx; border: 1rpx solid #f3d68a; border-radius: 24rpx; background: #fff7d9; color: #946116; font-size: 24rpx; box-shadow: 0 10rpx 24rpx rgba(105,86,20,.08); }
+.notice-icon { display: flex; align-items: center; justify-content: center; flex: 0 0 54rpx; height: 38rpx; border-radius: 12rpx; background:#f2b63f; color:#fff; font-size:19rpx; font-weight:850; }
+.strong { color: #7c4a06; font-weight: 800; }
+.list-heading { display:flex;align-items:center;justify-content:space-between;gap:20rpx;margin:0 26rpx 10rpx; }
+.list-heading > view { flex:1; min-width:0; }
+.list-title,.list-subtitle { display:block; }
+.list-title { color:#1f2d49;font-size:30rpx;font-weight:800; }
+.list-subtitle { margin-top:4rpx;color:#8e9db5;font-size:21rpx; }
+.batch-toggle { width:auto;margin:0;padding:0 24rpx;border:1rpx solid #dce5f7;border-radius:999rpx;background:#fff;color:#4c73ff;font-size:23rpx;font-weight:700;line-height:62rpx; }.batch-toggle.active { background:#4c73ff;color:#fff; }
+.task-search { display:flex;align-items:center;height:76rpx;margin:16rpx 26rpx 2rpx;padding:0 22rpx;border:1rpx solid #dfe6f3;border-radius:22rpx;background:rgba(255,255,255,.92);box-shadow:0 6rpx 18rpx rgba(72,99,186,.05); }.task-search input { flex:1;min-width:0;height:72rpx;color:#263650;font-size:24rpx; }.task-search>text { padding:12rpx 0 12rpx 18rpx;color:#4c73ff;font-size:23rpx;font-weight:700; }
+.result-hint { margin:-6rpx 30rpx 14rpx;color:#74839a;font-size:22rpx; }
+.filter-scroll { width: 100%; white-space: nowrap; }
+.filter-row { display: inline-flex; gap: 14rpx; padding: 12rpx 26rpx 22rpx; }
+.filter { padding: 14rpx 24rpx; border:1rpx solid #e1e7f3; border-radius: 999rpx; background: rgba(255,255,255,.88); color: #667792; font-size: 24rpx; font-weight:600; }
+.filter.active { border-color:#4c73ff;background: #4c73ff; color: #fff; box-shadow: 0 8rpx 20rpx rgba(76,115,255,.25); }
+.task-list { padding: 0 26rpx; }
+.task-card { margin-bottom: 22rpx; padding: 28rpx; border:1rpx solid #e3e9f5;border-radius: 30rpx; background: #fff; box-shadow: 0 10rpx 28rpx rgba(72,99,186,.075); }
+.task-card.selected { border-color:#8ba7ff;box-shadow:0 10rpx 28rpx rgba(76,115,255,.13); }
+.task-head { display: flex; align-items: center; min-width: 0; }
+.select-box { display:flex;align-items:center;justify-content:center;flex:0 0 42rpx;width:42rpx;height:42rpx;margin-right:14rpx;border:2rpx solid #bdc9da;border-radius:13rpx;background:#fff;color:#fff;font-size:24rpx;font-weight:850; }.select-box.selected { border-color:#4c73ff;background:#4c73ff; }.select-box.disabled { border-color:#dce2eb;background:#eef1f6; }
+.task-icon { flex: 0 0 76rpx; display: flex; align-items: center; justify-content: center; width: 76rpx; height: 86rpx; border:1rpx solid #ffd4d7;border-radius: 20rpx; background: linear-gradient(145deg,#fff0f1,#ffe3e5); color: #e53c45; font-size: 18rpx; font-weight: 800; }
+.task-icon.image-task-icon { border-color:#dcd7ff; background:linear-gradient(145deg,#f4f1ff,#e9e4ff); }
+.task-icon image { width:48rpx; height:48rpx; }
+.task-main { flex: 1; min-width: 0; margin-left: 20rpx; }
+.tool-name,.file-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tool-name { color: #17233d; font-size: 29rpx; font-weight: 750; }
+.file-name { margin-top: 8rpx; color: #667792; font-size: 24rpx; }
+.status { flex: 0 0 auto; max-width: 150rpx; margin-left: 14rpx; overflow: hidden; padding: 8rpx 14rpx; border-radius: 999rpx; background: #eef3ff; color: #4c73ff; font-size: 22rpx; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.status.success { background: #e9fbf2; color: #198f53; }
+.status.unprocessed { background: #fff7dc; color: #a66b0a; }
+.status.failed { background: #fff0f1; color: #d93e46; }
+.task-meta { display: flex; justify-content: space-between; margin-top: 20rpx; padding-top: 18rpx; border-top: 1rpx solid #e9edf4; color: #8796ad; font-size: 22rpx; }
+.progress { height: 10rpx; margin-top: 20rpx; border-radius: 10rpx; background: #e9edf5; overflow: hidden; }
+.progress-inner { height: 100%; border-radius: 10rpx; background: linear-gradient(90deg,#4c7dff,#7356f5); transition: width .3s ease; }
+.task-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14rpx; margin-top: 20rpx; }
+.task-actions button { flex: 1 1 120rpx; width: auto; min-width: 120rpx; margin: 0; padding: 0 14rpx; border-radius: 19rpx; font-size: 24rpx; font-weight:650;line-height: 66rpx; }
+.task-actions button.primary { background:linear-gradient(90deg,#4f7fff,#4058e9);color:#fff;box-shadow:0 8rpx 20rpx rgba(76,115,255,.2); }
+.task-actions button.danger { border:1rpx solid #ffd8db;background:#fff8f8;color:#d94a51; }
+.task-actions button[disabled] { opacity:.62; }
+.batch-card-hint { margin-top:18rpx;padding-top:16rpx;border-top:1rpx solid #e9edf4;color:#8796ad;font-size:22rpx;text-align:right; }
+.batch-toolbar { position:fixed;right:16rpx;bottom:calc(108rpx + constant(safe-area-inset-bottom));bottom:calc(108rpx + env(safe-area-inset-bottom));left:16rpx;z-index:998;padding:18rpx 22rpx 20rpx;border:1rpx solid #dfe6f2;border-radius:28rpx;background:rgba(255,255,255,.98);box-shadow:0 -10rpx 30rpx rgba(53,71,127,.12); }.batch-summary { display:flex;align-items:center;justify-content:space-between;margin-bottom:14rpx;color:#53637d;font-size:23rpx;font-weight:650; }.batch-summary text:last-child { color:#4c73ff; }.batch-buttons { display:flex;gap:14rpx; }.batch-buttons button { flex:1;margin:0;border-radius:20rpx;background:linear-gradient(90deg,#4f7fff,#4058e9);color:#fff;font-size:25rpx;font-weight:700;line-height:72rpx; }.batch-buttons button.danger { border:1rpx solid #ffd4d7;background:#fff6f7;color:#dc444c;box-shadow:none; }.batch-buttons button[disabled] { opacity:.55; }
+.files-page.custom-page-theme .task-card,
+.files-page.custom-page-theme .task-search {
+  background:rgba(255,255,255,.74);
+  border-color:rgba(255,255,255,.8);
+  box-shadow:0 8rpx 24rpx rgba(38,55,88,.06);
+}
+.files-page.custom-page-theme .task-card.selected { border-color:#718fe7; box-shadow:0 0 0 2rpx rgba(76,115,255,.2); }
+.files-page.custom-page-theme .task-meta,
+.files-page.custom-page-theme .batch-card-hint { color:#586a82; border-color:rgba(65,85,115,.12); }
+.files-page.custom-page-theme .file-name,
+.files-page.custom-page-theme .list-subtitle { color:#52657e; }
+.files-page.custom-page-theme .list-heading { text-shadow:0 1rpx 6rpx rgba(255,255,255,.95); }
+.files-page.custom-page-theme .result-hint { margin:0 26rpx 14rpx; padding:10rpx 16rpx; border-radius:14rpx; background:rgba(255,255,255,.74); color:#52657e; }
+.files-page.custom-page-theme .notice { padding:18rpx 22rpx; background:rgba(255,247,217,.94); }
+.files-page .list-heading .batch-toggle { display:flex; align-items:center; justify-content:center; flex:0 0 auto; width:auto; min-width:132rpx; height:64rpx; margin:0 0 0 auto; padding:0 18rpx; border:1rpx solid rgba(105,127,190,.2); border-radius:18rpx; background:rgba(255,255,255,.42); color:#4564bd; font-size:23rpx; font-weight:600; line-height:1.4; box-shadow:none; text-shadow:none; }
+.files-page .list-heading .batch-toggle.active { background:#e8edff; border-color:#9eafe7; color:#3655b0; }
+.files-page .list-heading .batch-toggle-hover { background:rgba(232,237,255,.85); }
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  .files-page.custom-page-theme .task-card,
+  .files-page.custom-page-theme .task-search {
+    background:rgba(255,255,255,.64);
+    -webkit-backdrop-filter:blur(3px);
+    backdrop-filter:blur(3px);
+  }
+}

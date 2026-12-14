@@ -1,0 +1,6 @@
+{
+  "name": "pdf-toolbox-regression-tests",
+  "private": true,
+  "version": "1.0.0",
+  "devDependencies": { "pdf-lib": "1.17.1" }
+}

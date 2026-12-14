@@ -1,0 +1,19 @@
+<view class="page-shell">
+  <view class="info-card"><view class="info-icon">i</view><text wx:if="{{mode === 'extract'}}">选择需要的页面，将被提取出来生成新的 PDF 文件。</text><text wx:else>选择需要删除的页面，剩余页面将重新生成新的 PDF。</text></view>
+  <upload-box wx:if="{{!file}}" tags="{{['PDF','无损','最大50MB']}}" bind:choose="choose" />
+  <block wx:else>
+    <file-card file="{{file}}" pages="{{pages.length}}" bind:remove="remove" />
+    <view wx:if="{{preparing}}" class="preparation-card section-gap">
+      <view class="preparation-head"><text>{{preparationStage}}</text><text wx:if="{{preparationUploading}}">{{preparationProgress}}%</text></view>
+      <view class="preparation-track"><view class="preparation-value {{preparationUploading ? '' : 'preparation-reading'}}" style="width:{{preparationProgress}}%;"></view></view>
+      <text class="preparation-copy">{{pages.length ? '页数已读取，可以先选择页码；页面预览会自动补齐。' : '正在读取页数，读取后可先选择页码。'}}</text>
+    </view>
+    <view wx:elif="{{prepareError}}" class="preparation-card preparation-error section-gap"><text>{{prepareError}}</text><button class="preparation-retry" bindtap="retryPreparation">重新加载页面</button></view>
+    <view class="white-card section-gap">
+      <view class="selector-head"><view><text class="card-title">选择页面</text><text class="count">{{pages.length ? '共 ' + pages.length + ' 页 · 已选择 ' + selectedCount + ' 页' : (prepareError ? '等待重新加载' : '正在读取页数')}}</text></view><view wx:if="{{pages.length}}" class="actions"><text bindtap="selectAll">全选</text><text bindtap="clearAll">取消全选</text></view></view>
+      <view wx:if="{{pages.length}}" class="page-grid"><page-thumbnail wx:for="{{pages}}" wx:key="number" page="{{item}}" selected="{{item.selected}}" selectable bind:select="toggle" /></view>
+      <view wx:elif="{{preparing}}" class="page-grid" aria-label="正在加载页面预览"><view wx:for="{{previewPlaceholders}}" wx:key="*this" class="page-placeholder"><view class="placeholder-line"></view><view class="placeholder-line"></view><view class="placeholder-line placeholder-last"></view></view></view>
+    </view>
+  </block>
+</view>
+<bottom-action status="{{preparing ? '文件已选择' : (file ? '已选择 ' + selectedCount + ' 页' : '尚未选择页面')}}" hint="{{preparing ? '正在准备页面' : (prepareError ? '请重新加载页面' : (mode === 'delete' && pages.length && selectedCount >= pages.length ? '至少需要保留1页' : (selectedCount ? '即将处理' : '请至少选择1页')))}}" button-text="{{mode === 'extract' ? '开始提取' : '开始删除'}}" disabled="{{preparing || !!prepareError || !selectedCount || (mode === 'delete' && selectedCount >= pages.length)}}" loading="{{loading}}" upload-progress="{{uploadProgress}}" upload-stage="{{uploadStage}}" bind:submit="submit" />

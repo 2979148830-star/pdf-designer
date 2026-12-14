@@ -1,0 +1,41 @@
+<tool-header title="风格自定义" />
+<view class="appearance-page">
+  <view class="appearance-heading"><text class="appearance-eyebrow">MAKE IT YOURS</text><text class="appearance-title">给日常，换个心情。</text><text class="appearance-copy">喜欢的风景，陪你处理每一份文件。</text></view>
+  <view class="kind-tabs"><button class="{{kind === 'cards' ? 'active' : ''}}" data-kind="cards" bindtap="chooseKind">卡片背景</button><button class="{{kind === 'pages' ? 'active' : ''}}" data-kind="pages" bindtap="chooseKind">整页背景</button></view>
+  <view class="scope-heading"><text>应用到哪里</text><text>{{kind === 'cards' ? '可单独设置每个分组' : '可单独设置每个页面'}}</text></view>
+  <view wx:if="{{kind === 'cards'}}" class="target-sections">
+    <view wx:for="{{targetSections}}" wx:for-item="section" wx:key="key" class="target-section {{section.active ? 'active-section' : ''}}" data-key="{{section.allKey}}" bindtap="chooseTarget" aria-role="button" aria-label="{{section.title}}，选择全部卡片">
+      <view class="target-section-heading"><text>{{section.title}}</text><text>单独设置或统一搭配</text></view>
+      <scroll-view class="target-scroll" scroll-x="true" enhanced="true" show-scrollbar="false"><view class="target-list"><view wx:for="{{section.targets}}" wx:key="key" class="target-chip {{targetKey === item.key ? 'selected' : ''}}" data-key="{{item.key}}" catchtap="chooseTarget" aria-role="button" aria-label="{{section.title}}，{{item.title}}，{{targetKey === item.key ? '已选择' : '点击设置'}}">{{item.title}}</view></view></scroll-view>
+    </view>
+  </view>
+  <scroll-view wx:else class="target-scroll" scroll-x="true" enhanced="true" show-scrollbar="false"><view class="target-list"><view wx:for="{{targets}}" wx:key="key" class="target-chip {{targetKey === item.key ? 'selected' : ''}}" data-key="{{item.key}}" bindtap="chooseTarget" aria-role="button">{{item.title}}</view></view></scroll-view>
+  <view class="live-preview" style="{{preview.swatch}}">
+    <image wx:if="{{preview.image}}" class="preview-art" src="{{preview.image}}" data-id="{{preview.id}}" binderror="onThemeImageError" mode="aspectFill" aria-hidden="true" />
+    <text wx:if="{{preview.imageError}}" class="preview-image-error" bindtap="retryThemeImages">背景暂未加载，点击重试</text>
+    <view class="preview-label"><text>效果预览</text><text>{{selectedName}}</text></view>
+    <view wx:if="{{kind === 'cards'}}" class="preview-card-content">
+      <view class="preview-card-heading"><text>{{previewTitle}}</text><text class="preview-count">{{previewTools.length}} 项预览</text></view>
+      <view class="preview-tools"><view wx:for="{{previewTools}}" wx:key="key"><image src="{{item.icon}}" mode="aspectFit" /><text>{{item.name}}</text></view></view>
+    </view>
+    <view wx:else class="page-preview-content"><text class="page-preview-title">{{previewTitle}}</text><text class="page-preview-subtitle">让每一次打开，都有一点新鲜感</text><view class="sample-surface"><view class="sample-icon">PDF</view><view><text>你的文件与工具</text><text>内容清晰，背景随心</text></view><text class="sample-arrow">›</text></view><view class="sample-line"></view></view>
+  </view>
+  <view class="palette-heading"><text>精选风格</text><text>{{presets.length}} 款 · 随心切换</text></view>
+  <scroll-view class="target-scroll category-scroll" scroll-x="true" enhanced="true" show-scrollbar="false">
+    <view class="target-list">
+      <view wx:for="{{categories}}" wx:key="key" class="target-chip category-chip {{categoryKey === item.key ? 'selected' : ''}}" data-key="{{item.key}}" bindtap="chooseCategory" aria-role="button" aria-label="{{item.title}}，{{item.count}}款，{{categoryKey === item.key ? '已选择' : '点击筛选'}}">{{item.title}}<text class="category-count">{{item.count}}</text></view>
+    </view>
+  </scroll-view>
+  <view class="preset-grid">
+    <view wx:for="{{visiblePresets}}" wx:key="id" class="preset {{selectedId === item.id ? 'chosen' : ''}}" data-id="{{item.id}}" bindtap="choosePreset" aria-role="button" aria-label="{{item.name}}，{{selectedId === item.id ? '已选择' : '点击预览'}}">
+      <view class="preset-art" style="{{item.swatch}}"><image wx:if="{{item.displayImage}}" src="{{item.displayImage}}" data-id="{{item.id}}" binderror="onThemeImageError" style="{{item.thumbnailStyle}}" mode="aspectFill" lazy-load /><view wx:elif="{{!item.image}}" class="swatch-orbit"></view><text wx:if="{{item.imageError}}" class="preset-image-error" catchtap="retryThemeImages">暂未加载，点击重试</text><text wx:elif="{{item.image && !item.displayImage}}" class="preset-image-error">加载中…</text><text class="preset-category">{{item.category}}</text><text wx:if="{{selectedId === item.id}}" class="preset-check">✓</text></view>
+      <view class="preset-copy"><text>{{item.name}}</text><text>{{item.description}}</text></view>
+    </view>
+  </view>
+  <view class="appearance-note">保存后自动记住你的选择，下次打开继续使用。设置保存在当前微信的本机小程序中，换设备或清除小程序数据后需重新设置。</view>
+  <view class="appearance-actions">
+    <button class="reset-appearance" bindtap="restoreDefault">恢复全部默认风格</button>
+    <button class="random-appearance" bindtap="randomizeAppearance">随机搭配风格</button>
+  </view>
+</view>
+<view class="appearance-footer"><view><text>{{dirty ? '有尚未保存的修改' : '设置已保存'}} · {{targetTitle}}</text><text class="view-effect" bindtap="viewEffect" aria-role="button">查看效果 ›</text></view><button class="save-appearance" bindtap="saveAppearance">保存设置</button></view>

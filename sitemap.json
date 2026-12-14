@@ -1,0 +1,4 @@
+{
+  "desc": "万能PDF工具箱页面索引",
+  "rules": [{ "action": "allow", "page": "*" }]
+}

@@ -1,0 +1,1 @@
+.compression-card slider { margin: 42rpx 0 22rpx; }.level { color: #4c73ff; font-weight: 700; }.scale { color: #98a7c0; font-size: 23rpx; }.scale .active { color: #4c73ff; font-weight: 700; }.compression-tip { display: block; margin-top: 26rpx; padding-top: 22rpx; border-top: 1rpx solid #eef1f6; color: #98a7c0; font-size: 22rpx; line-height: 1.6; }

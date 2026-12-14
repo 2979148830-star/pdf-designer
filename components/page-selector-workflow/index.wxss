@@ -1,0 +1,15 @@
+.selector-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24rpx; }
+.count { display: block; margin-top: 6rpx; color: #4c73ff; font-size: 24rpx; font-weight: 650; }
+.actions { display: flex; gap: 22rpx; color: #4c73ff; font-size: 24rpx; }
+.page-grid { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 14rpx; }
+.preparation-card { padding:24rpx; border:1rpx solid #dfe7ff; border-radius:22rpx; background:#f7f9ff; color:#526685; font-size:24rpx; }
+.preparation-head { display:flex; justify-content:space-between; gap:16rpx; font-weight:650; }
+.preparation-track { overflow:hidden; height:8rpx; margin-top:18rpx; border-radius:8rpx; background:#e1e7fb; }
+.preparation-value { height:100%; border-radius:8rpx; background:#6380ee; transition:width .2s; }
+.preparation-reading { animation:preparation-pulse 1.4s ease-in-out infinite; }
+.preparation-copy { display:block; margin-top:14rpx; color:#8997ae; font-size:22rpx; }
+.preparation-retry { width:auto; margin:16rpx 0 0; padding:0 24rpx; border-radius:16rpx; background:#e9eeff; color:#526ed4; font-size:24rpx; line-height:64rpx; }
+.page-placeholder { padding:24rpx 10rpx; height:112rpx; border:1rpx solid #e4e9f4; border-radius:10rpx; background:#f5f7fc; animation:preparation-pulse 1.4s ease-in-out infinite; }
+.placeholder-line { height:6rpx; margin:14rpx 0; border-radius:6rpx; background:#dfe5f2; }
+.placeholder-last { width:65%; }
+@keyframes preparation-pulse { 50% { opacity:.45; } }

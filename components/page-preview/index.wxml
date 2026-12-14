@@ -1,0 +1,4 @@
+<view class="preview" bindtap="retry">
+  <image wx:if="{{imagePath}}" class="image" src="{{imagePath}}" data-source="{{imagePath}}" mode="{{mode}}" style="transform:rotate({{rotation}}deg);" bindload="loaded" binderror="failed" />
+  <text wx:else class="placeholder">{{failed ? '点击重试预览' : (loading ? '准备预览' : 'PDF')}}</text>
+</view>

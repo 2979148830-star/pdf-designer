@@ -1,0 +1,19 @@
+.file-card { padding: 28rpx; border: 1rpx solid #e3e9f5; border-radius: 28rpx; background: #fff; box-shadow: 0 10rpx 28rpx rgba(72,99,186,.07); }
+.file-main { display: flex; align-items: center; min-width: 0; }
+.file-type {
+  flex: 0 0 92rpx; display: flex; align-items: center; justify-content: center;
+  width: 92rpx; height: 106rpx; border-radius: 22rpx;
+  background: #ffe1e3; color: #ea3c43; font-size: 22rpx; font-weight: 800;
+}
+.file-content { flex: 1; min-width: 0; margin-left: 24rpx; }
+.file-name { display: block; overflow: hidden; color: #17233d; font-size: 30rpx; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+.file-meta { display: flex; gap: 16rpx; margin-top: 8rpx; color: #98a7c0; font-size: 24rpx; }
+.pages { color: #4c73ff; font-weight: 650; }
+.replace { flex: 0 0 auto; margin: 0 0 0 18rpx; padding: 0 24rpx; border-radius: 999rpx; background: #e5eeff; color: #4c73ff; font-size: 24rpx; font-weight: 700; line-height: 64rpx; }
+.file-actions { display: flex; gap: 18rpx; margin-top: 24rpx; padding-top: 22rpx; border-top: 1rpx solid #edf0f6; }
+.action { flex: 1; margin: 0; border-radius: 20rpx; background: #f6f8fb; color: #3d4a62; font-size: 25rpx; font-weight: 650; line-height: 68rpx; }
+.action.danger { border: 1rpx solid #ffd9dc; background: #fff7f7; color: #e34a51; }
+.file-preparation { margin-top:22rpx; color:#6578b2; font-size:23rpx; }
+.file-progress-track { overflow:hidden; height:7rpx; margin-top:12rpx; border-radius:8rpx; background:#e9edf9; }
+.file-progress-value { height:100%; background:#6380ee; transition:width .2s; }
+.file-preparation-error { display:block; margin-top:20rpx; color:#d75459; font-size:23rpx; }

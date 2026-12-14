@@ -1,0 +1,2 @@
+<tool-header title="清除PDF隐私信息" />
+<upload-workflow tool-key="clear-metadata" />

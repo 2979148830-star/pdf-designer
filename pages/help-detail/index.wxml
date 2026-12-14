@@ -1,0 +1,8 @@
+<tool-header title="帮助详情" />
+<view class="help-detail-page">
+  <view class="article-header"><text class="category-pill">{{categoryLabel}}</text><text class="article-title">{{article.title}}</text><text class="article-meta">更新时间：{{updatedAt}}</text><text class="article-summary">{{article.summary}}</text></view>
+  <view class="article-body">
+    <view wx:for="{{article.sections}}" wx:key="title" class="content-section"><text class="section-title">{{item.title}}</text><text wx:for="{{item.paragraphs}}" wx:key="*this" class="paragraph">{{item}}</text><view wx:for="{{item.bullets}}" wx:key="*this" class="bullet-row"><text class="bullet-dot">•</text><text class="bullet-copy">{{item}}</text></view></view>
+  </view>
+  <view wx:if="{{article.tools.length}}" class="use-card"><text class="use-title">看完说明，直接去使用</text><text class="use-subtitle">从这里进入对应工具，不用再返回首页查找</text><view class="use-buttons"><button wx:for="{{article.tools}}" wx:key="path" data-path="{{item.path}}" data-tab="{{item.tab ? 'true' : 'false'}}" bindtap="openTool">{{item.text}}</button></view></view>
+</view>

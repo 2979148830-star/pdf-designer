@@ -1,0 +1,1 @@
+.form-row { display:flex; align-items:center; justify-content:space-between; min-height:88rpx; border-bottom:1rpx solid #edf1f8; color:#2e3e59; font-size:27rpx; }.form-row:last-child { border-bottom:0; }.form-row input { width:180rpx; text-align:right; color:#4c73ff; }.option-value { color:#4c73ff; }

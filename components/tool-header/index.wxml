@@ -1,0 +1,12 @@
+<!-- Reserve the same measured height as the fixed navigation, including its border. -->
+<view class="tool-header-spacer" style="height: calc({{statusBarHeight + navigationHeight}}px + 1rpx);" aria-hidden="true"></view>
+<view class="tool-header" style="padding-top: {{statusBarHeight}}px;">
+  <view class="navigation-row" style="height: {{navigationHeight}}px;">
+    <view class="back-button" hover-class="back-button-hover" aria-role="button" aria-label="返回" bindtap="goBack">
+      <text class="back-icon">‹</text>
+    </view>
+    <view class="title-frame" style="max-width: {{titleMaxWidth}}px;">
+      <text class="title">{{title}}</text>
+    </view>
+  </view>
+</view>

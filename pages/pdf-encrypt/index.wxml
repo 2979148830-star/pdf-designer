@@ -1,0 +1,16 @@
+<tool-header title="PDF加密" />
+<view class="page-shell">
+  <view class="info-card"><view class="info-icon">i</view><text>为 PDF 设置打开密码，输出文件采用 <text class="em">AES-256</text> 加密。请妥善保存密码。</text></view>
+  <upload-box wx:if="{{!file}}" tags="{{['PDF','AES-256','最大50MB']}}" bind:choose="choose" />
+  <block wx:else>
+    <file-card file="{{file}}" replaceable bind:replace="choose" bind:remove="remove" />
+    <view class="white-card section-gap password-card">
+      <view class="between"><text class="parameter-label">设置打开密码</text><text class="security-badge">本地不保存</text></view>
+      <view class="password-field"><input maxlength="64" password="{{!showPassword}}" value="{{password}}" placeholder="请输入4至64个字符" bindinput="changePassword" /><text aria-role="button" bindtap="togglePassword">{{showPassword ? '隐藏' : '显示'}}</text></view>
+      <view class="password-field"><input maxlength="64" password="{{!showPassword}}" value="{{confirmPassword}}" placeholder="再次输入密码" bindinput="changeConfirmPassword" /><text class="match-state {{passwordsMatch ? 'ok' : ''}}">{{confirmPassword ? (passwordsMatch ? '一致' : '不一致') : '确认'}}</text></view>
+      <view class="password-rules"><text class="{{password.length >= 4 ? 'ok' : ''}}">至少4个字符</text><text class="{{passwordsMatch && confirmPassword ? 'ok' : ''}}">两次输入一致</text></view>
+    </view>
+    <view class="security-note"><text class="note-title">密码安全提示</text><text>任务完成后服务端会立即清除密码参数；忘记密码后无法代为找回。</text></view>
+  </block>
+</view>
+<bottom-action status="{{file ? (validPassword ? '文件与密码已就绪' : '已选择PDF') : '尚未选择PDF'}}" hint="{{file ? '请设置并确认打开密码' : '请先选择未加密PDF'}}" button-text="开始加密" disabled="{{!file || !validPassword}}" loading="{{loading}}" bind:submit="submit" />

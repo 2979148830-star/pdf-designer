@@ -1,0 +1,15 @@
+<tool-header title="PDF合并" />
+<view class="page-shell">
+  <view class="info-card"><view class="info-icon">i</view><text>选择 2 个以上 PDF，<text class="em">长按文件或点击箭头调整顺序</text>，合并后生成一个新文件。</text></view>
+  <upload-box wx:if="{{!files.length}}" tags="{{['PDF','最大50MB']}}" bind:choose="addFiles" />
+  <block wx:else>
+    <view class="between list-head"><view><text class="card-title">合并顺序</text><text class="count">已选择 {{files.length}} / 20 个文件</text></view><button class="mini-button primary" disabled="{{files.length >= 20}}" bindtap="addFiles">+ 添加文件</button></view>
+    <view class="merge-list">
+      <view wx:for="{{files}}" wx:key="id" class="merge-item" data-index="{{index}}" bindlongpress="longSort">
+        <text class="number">{{index + 1}}</text><view class="pdf-icon">PDF</view><view class="file-copy"><text>{{item.name}}</text><text>{{item.sizeText}}<text wx:if="{{item.pageCount}}"> · 共 {{item.pageCount}} 页</text></text><text wx:if="{{item.preparing}}">{{item.preparationStage}}</text><text wx:elif="{{item.prepareError}}">{{item.prepareError}}</text></view>
+        <view class="sort-actions"><text data-index="{{index}}" data-offset="-1" catchtap="move">↑</text><text data-index="{{index}}" data-offset="1" catchtap="move">↓</text><text class="delete" data-id="{{item.id}}" catchtap="remove">×</text></view>
+      </view>
+    </view>
+  </block>
+</view>
+<bottom-action status="{{files.length ? '已选择 ' + files.length + ' 个文件' : '尚未选择文件'}}" hint="{{files.length >= 20 ? '已达到20个文件上限' : (files.length >= 2 ? '顺序可继续调整' : '请至少选择2个PDF')}}" button-text="开始合并" disabled="{{files.length < 2}}" loading="{{loading}}" bind:submit="submit" />

@@ -1,0 +1,47 @@
+.upload-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 530rpx;
+  padding: 38rpx 28rpx 30rpx;
+  border: 2rpx dashed #aebfff;
+  border-radius: 34rpx;
+  background: linear-gradient(150deg, rgba(255,255,255,.99), rgba(248,250,255,.96));
+  box-shadow: 0 12rpx 30rpx rgba(72, 99, 186, .075);
+}
+.upload-box.compact { min-height: 390rpx; }
+.upload-icon {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 128rpx; height: 128rpx; margin-bottom: 22rpx;
+  border: 1rpx solid #d4e1ff; border-radius: 34rpx; background: linear-gradient(145deg,#e4eeff,#d5e3ff); color: #4c73ff;
+  box-shadow: inset 0 2rpx 0 rgba(255,255,255,.7);
+}
+.arrow { height: 46rpx; font-size: 54rpx; font-weight: 500; line-height: 48rpx; }
+.tray { width: 58rpx; height: 24rpx; border: 6rpx solid #4c73ff; border-top: 0; border-radius: 0 0 10rpx 10rpx; }
+.upload-title { color: #17233d; font-size: 33rpx; font-weight: 800; }
+.upload-subtitle { margin-top: 9rpx; color: #8493ac; font-size: 25rpx; }
+.choose-button {
+  display: flex; align-items: center; justify-content: center;
+  min-width: 278rpx; height: 82rpx; margin: 28rpx 0 24rpx; padding: 0 40rpx;
+  border-radius: 999rpx; background: linear-gradient(90deg, #4f7fff, #4059eb);
+  color: #fff; font-size: 28rpx; font-weight: 750; line-height: 82rpx;
+  box-shadow: 0 12rpx 28rpx rgba(76, 115, 255, .28);
+}
+.tag-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 12rpx; }
+.tag { padding: 7rpx 16rpx; border-radius: 999rpx; background: #eef2f8; color: #7f8fa9; font-size: 21rpx; font-weight: 650; }
+.process-row { display: flex; align-items: center; justify-content: center; width: 100%; margin-top: 26rpx; padding-top: 24rpx; border-top: 1rpx solid #e9edf6; }
+.process-step { display: flex; align-items: center; gap: 7rpx; color: #8b99b0; font-size: 20rpx; white-space: nowrap; }
+.process-step.active { color: #4c73ff; font-weight: 700; }
+.process-number { display: flex; align-items: center; justify-content: center; width: 30rpx; height: 30rpx; border-radius: 50%; background: #edf1f7; color: #8493ab; font-size: 18rpx; font-weight: 750; }
+.process-step.active .process-number { background: #4c73ff; color: #fff; }
+.process-line { flex: 1; max-width: 46rpx; height: 2rpx; margin: 0 9rpx; background: #dfe5ef; }
+.upload-box.compact .process-row { display: none; }
+.upload-progress-mask { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 36rpx; border-radius: inherit; background: rgba(255,255,255,.96); }
+.upload-progress-icon { display: flex; align-items: center; justify-content: center; width: 92rpx; height: 92rpx; border-radius: 28rpx; background: #e4ecff; color: #4c73ff; font-size: 48rpx; font-weight: 800; }
+.upload-progress-title { max-width: 90%; margin-top: 22rpx; overflow: hidden; color: #263651; font-size: 28rpx; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+.upload-progress-percent { margin-top: 10rpx; color: #4c73ff; font-size: 38rpx; font-weight: 850; }
+.upload-progress-track { width: 78%; height: 14rpx; margin-top: 18rpx; overflow: hidden; border-radius: 999rpx; background: #e1e8fb; }
+.upload-progress-value { height: 100%; min-width: 0; border-radius: inherit; background: linear-gradient(90deg, #5f8bff, #4f63ee); transition: width .2s ease; }
+.upload-progress-hint { margin-top: 16rpx; color: #93a0b5; font-size: 22rpx; }

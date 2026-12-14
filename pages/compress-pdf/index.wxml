@@ -1,0 +1,15 @@
+<tool-header title="压缩PDF" />
+<view class="page-shell">
+  <view class="info-card"><view class="info-icon">i</view><text>支持 .pdf 格式，单个文件最大 <text class="em">50MB</text>。拖动滑块调整压缩程度。</text></view>
+  <upload-box wx:if="{{!file}}" tags="{{['PDF','最大50MB']}}" bind:choose="choose" />
+  <block wx:else>
+    <file-card file="{{file}}" bind:remove="remove" />
+    <view class="white-card section-gap compression-card">
+      <view class="between"><text class="card-title">压缩程度（{{compression}}）</text><text class="level">{{levelName}}</text></view>
+      <slider value="{{compression}}" min="1" max="100" activeColor="#4C73FF" backgroundColor="#E1E7F0" block-color="#4C73FF" block-size="26" bindchanging="changeLevel" bindchange="changeLevel" />
+      <view class="between scale"><text>轻度压缩</text><text class="active">标准压缩</text><text>极限压缩</text></view>
+      <text class="compression-tip">压缩越强，文件越小，画面清晰度可能相应降低。</text>
+    </view>
+  </block>
+</view>
+<bottom-action status="{{file ? '已选 1 个文件 · ' + file.sizeText : '尚未选择文件'}}" hint="{{file ? levelName : '请先选择PDF文件'}}" button-text="开始压缩" disabled="{{!file}}" loading="{{loading}}" bind:submit="submit" />

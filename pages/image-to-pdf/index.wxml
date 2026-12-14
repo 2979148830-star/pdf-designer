@@ -1,0 +1,24 @@
+<tool-header title="图片转PDF" />
+<view class="page-shell">
+  <view class="info-card"><view class="info-icon">i</view><text>支持 .jpg、.jpeg、.png，单张最大 10MB。选择后先显示图片，准备完成即可转换。</text></view>
+  <view class="between image-head"><text class="card-title">已选图片 <text class="primary-text">{{images.length}}</text> / 30 张</text><button class="mini-button primary" disabled="{{images.length >= 30}}" bindtap="addImages">+ 添加图片</button></view>
+  <upload-box wx:if="{{!images.length}}" title="添加图片" subtitle="支持从相册、相机选择" button-text="+ 添加图片" tags="{{['JPG','PNG','最大10MB']}}" compact bind:choose="addImages" />
+  <view wx:else class="image-grid">
+    <view wx:for="{{images}}" wx:key="id" class="image-item" data-index="{{index}}" bindlongpress="longSort">
+      <image src="{{item.path}}" mode="aspectFill" lazy-load />
+      <text class="order">{{index + 1}}</text><text class="remove" data-id="{{item.id}}" catchtap="removeImage">×</text>
+      <text class="image-name">{{item.name}}</text>
+    </view>
+    <view wx:if="{{images.length < 30}}" class="add-tile" bindtap="addImages"><text>＋</text><text>继续添加</text></view>
+  </view>
+  <view wx:if="{{images.length}}" class="safety-card safety-{{safetyState}}">
+    <view class="safety-icon">{{safetyState === 'pass' ? '✓' : (safetyState === 'error' ? '!' : 'i')}}</view>
+    <view class="safety-copy"><text class="safety-title">图片准备</text><text>{{safetyText}}</text></view>
+    <button wx:if="{{safetyState === 'error'}}" class="safety-action" bindtap="retrySafety">重试</button>
+  </view>
+  <view wx:if="{{checkingSafety}}" class="image-upload-progress">
+    <view class="image-upload-progress-head"><text>图片上传进度</text><text>{{uploadProgress}}%</text></view>
+    <view class="image-upload-progress-track"><view class="image-upload-progress-value" style="width: {{uploadProgress}}%;"></view></view>
+  </view>
+</view>
+<bottom-action status="{{images.length ? '已选择 ' + images.length + ' 张图片' : '尚未选择图片'}}" hint="{{safetyText}}" button-text="开始转换" disabled="{{!images.length || safetyState !== 'pass'}}" loading="{{loading || checkingSafety}}" upload-progress="{{uploadProgress}}" upload-stage="正在上传图片" bind:submit="submit" />

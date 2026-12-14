@@ -1,0 +1,14 @@
+<tool-header title="PDF解密" />
+<view class="page-shell">
+  <view class="info-card"><view class="info-icon">i</view><text>选择设置了打开密码的 PDF，输入正确密码后生成一份<text class="em">无密码副本</text>。</text></view>
+  <upload-box wx:if="{{!file}}" title="选择加密PDF" tags="{{['PDF','密码解锁','最大50MB']}}" bind:choose="choose" />
+  <block wx:else>
+    <file-card file="{{file}}" replaceable bind:replace="choose" bind:remove="remove" />
+    <view class="white-card section-gap password-card">
+      <view class="between"><text class="parameter-label">输入当前密码</text><text class="security-badge">处理后清除</text></view>
+      <view class="password-field"><input maxlength="64" password="{{!showPassword}}" value="{{password}}" placeholder="请输入PDF打开密码" bindinput="changePassword" confirm-type="done" /><text aria-role="button" bindtap="togglePassword">{{showPassword ? '隐藏' : '显示'}}</text></view>
+      <text class="decrypt-tip">密码仅用于本次解密，任务完成或失败后立即从参数中移除。</text>
+    </view>
+  </block>
+</view>
+<bottom-action status="{{file ? (password ? '文件与密码已就绪' : '已选择加密PDF') : '尚未选择PDF'}}" hint="{{file ? '请输入当前打开密码' : '请选择已加密PDF'}}" button-text="开始解密" disabled="{{!file || !password}}" loading="{{loading}}" bind:submit="submit" />

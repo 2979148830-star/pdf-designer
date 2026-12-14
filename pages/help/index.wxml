@@ -1,0 +1,29 @@
+<view class="page-top-safe-mask" style="height:{{topScrolled ? safeNavigationHeight : safeTopHeight}}px;" aria-hidden="true"></view>
+<view class="help-page {{pageTheme.active ? 'custom-page-theme' : ''}}" style="{{pageTheme.style}}">
+  <image wx:if="{{pageTheme.image}}" class="page-theme-image" src="{{pageTheme.image}}" mode="aspectFill" aria-hidden="true" />
+  <view class="help-header">
+    <view class="header-art" aria-hidden="true"><view class="header-sheet"><view></view><view></view><view></view></view></view>
+    <view class="help-title-row"><view><text class="help-title">帮助与说明</text><text class="help-subtitle">PDF、图片与换肤，一起轻松上手</text></view></view>
+    <view class="help-search"><text class="search-symbol">⌕</text><input value="{{keyword}}" placeholder="搜索PDF、图片或换肤问题" confirm-type="search" bindinput="searchHelp" /><text wx:if="{{keyword}}" class="clear-search" bindtap="clearSearch">清除</text></view>
+  </view>
+
+  <view wx:if="{{!searching}}" class="help-content">
+    <view class="section-heading"><view><text class="section-title">常用帮助</text><text class="section-subtitle">快速找到你需要的说明</text></view></view>
+    <view class="quick-grid"><view wx:for="{{quickEntries}}" wx:key="key" class="quick-card {{item.color}}" hover-class="quick-card-hover" data-key="{{item.key}}" bindtap="openQuick"><view class="quick-icon">{{item.icon}}</view><text class="quick-title">{{item.title}}</text><text class="quick-subtitle">{{item.subtitle}}</text></view></view>
+
+    <view class="section-heading popular-heading"><view><text class="section-title">热门问题</text><text class="section-subtitle">用户最常查看的内容</text></view><view class="section-link" data-key="faq" data-title="常见问题" bindtap="openCategory"><text>全部问题</text><text class="section-link-arrow">›</text></view></view>
+    <view class="article-card popular-card"><view wx:for="{{popularArticles}}" wx:key="id" class="article-row" data-id="{{item.id}}" bindtap="openArticle" aria-role="button" aria-label="{{item.title}}，查看答案"><view class="article-copy"><text class="article-title">{{item.title}}</text></view><text class="article-arrow">›</text></view></view>
+
+    <view class="section-heading tutorial-heading"><view><text class="section-title">使用教程</text><text class="section-subtitle">按场景了解具体功能</text></view><view class="section-link" data-key="guide" data-title="使用指南" bindtap="openCategory"><text>查看全部</text><text class="section-link-arrow">›</text></view></view>
+    <view wx:for="{{tutorialGroups}}" wx:key="key" class="tutorial-card {{item.key}}"><view class="tutorial-head"><view><text class="tutorial-title">{{item.title}}</text><text class="tutorial-subtitle">{{item.subtitle}}</text></view><text class="tutorial-icon">{{item.key === 'appearance' ? '风' : item.key === 'images' ? '图' : item.key === 'security' ? '安' : item.key === 'recognition' ? '识' : '操'}}</text></view><view wx:for="{{item.articles}}" wx:key="id" class="tutorial-row" data-id="{{item.id}}" bindtap="openArticle"><text>{{item.title}}</text><text class="article-arrow">›</text></view></view>
+
+    <view class="help-bottom-card" bindtap="openArticle" data-id="security-privacy"><view class="bottom-icon">盾</view><view class="bottom-copy"><text class="bottom-title">安全与隐私说明</text><text class="bottom-subtitle">了解文件处理、自动清理和权限说明</text></view><text class="article-arrow">›</text></view>
+    <view class="feedback-entry"><text>没有找到答案？</text><text class="feedback-link" bindtap="openFeedback">告诉我们 ›</text></view>
+  </view>
+
+  <view wx:else class="search-content">
+    <view class="search-result-head"><text>搜索结果</text><text>{{searchResults.length}} 条</text></view>
+    <view wx:if="{{searchResults.length}}" class="article-card search-card"><view wx:for="{{searchResults}}" wx:key="id" class="article-row" data-id="{{item.id}}" bindtap="openArticle"><view class="article-copy"><text class="article-title">{{item.title}}</text><text class="article-summary">{{item.summary}}</text></view><text class="article-arrow">›</text></view></view>
+    <view wx:else class="search-empty"><view class="empty-icon">?</view><text class="empty-title">没有找到相关内容</text><text class="empty-subtitle">试试搜索“抠图”“换肤”或“上传”</text><button bindtap="clearSearch">查看全部帮助</button></view>
+  </view>
+</view>

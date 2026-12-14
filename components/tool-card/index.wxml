@@ -1,0 +1,4 @@
+<view class="tool" hover-class="tool-hover" aria-role="button" aria-label="{{tool.name}}" bindtap="handleTap">
+  <view class="tool-icon {{color}}"><image class="tool-icon-image" src="{{tool.icon}}" mode="aspectFit" aria-hidden="true" /></view>
+  <text class="tool-name">{{tool.name}}</text>
+</view>

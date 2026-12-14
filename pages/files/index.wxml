@@ -1,0 +1,43 @@
+<view class="page-top-safe-mask" style="height:{{topScrolled ? safeNavigationHeight : safeTopHeight}}px;" aria-hidden="true"></view>
+<view class="files-page {{batchMode ? 'batch-mode' : ''}} {{pageTheme.active ? 'custom-page-theme' : ''}}" style="{{pageTheme.style}}">
+  <image wx:if="{{pageTheme.image}}" class="page-theme-image" src="{{pageTheme.image}}" mode="aspectFill" aria-hidden="true" />
+  <view class="files-header"><text class="title">文件处理任务</text><text class="subtitle">查看进度 · 搜索与批量管理</text></view>
+  <view class="notice"><text class="notice-icon">24h</text><text>任务文件将在 <text class="strong">24小时</text> 后自动删除，请及时打开保存</text></view>
+  <view class="list-heading">
+    <view><text class="list-title">任务记录</text><text class="list-subtitle">下拉页面可刷新最新进度</text></view>
+    <button class="batch-toggle {{batchMode ? 'active' : ''}}" hover-class="batch-toggle-hover" bindtap="toggleBatchMode">{{batchMode ? '完成' : '批量管理'}}</button>
+  </view>
+  <view class="task-search">
+    <input value="{{searchKeyword}}" placeholder="搜索文件名或处理工具" confirm-type="search" bindinput="searchTasks" />
+    <text wx:if="{{searchKeyword}}" aria-role="button" bindtap="clearSearch">清除</text>
+  </view>
+  <scroll-view class="filter-scroll" scroll-x enhanced show-scrollbar="false"><view class="filter-row"><view wx:for="{{filters}}" wx:key="key" class="filter {{activeFilter === item.key ? 'active' : ''}}" data-filter="{{item.key}}" bindtap="setFilter">{{item.text}} {{item.count}}</view></view></scroll-view>
+  <view class="result-hint" wx:if="{{searchKeyword}}">找到 {{filteredTasks.length}} 条相关记录</view>
+  <view class="task-list" wx:if="{{filteredTasks.length}}">
+    <view wx:for="{{filteredTasks}}" wx:key="id" class="task-card {{item.selected ? 'selected' : ''}}" data-item="{{item}}" aria-label="{{item.toolName}}，{{item.statusText}}" bindtap="openTaskDetail">
+      <view class="task-head">
+        <view wx:if="{{batchMode}}" class="select-box {{item.selected ? 'selected' : ''}} {{item.canSelect ? '' : 'disabled'}}" data-id="{{item.id}}" aria-role="checkbox" aria-label="选择{{item.sourceFileName || item.sourceName}}" catchtap="toggleSelection"><text>{{item.selected ? '✓' : ''}}</text></view>
+        <view class="task-icon {{item.isImageTask ? 'image-task-icon' : ''}}"><image wx:if="{{item.isImageTask}}" src="/assets/icons/image-file.svg" mode="aspectFit" aria-hidden="true" /><text wx:else>PDF</text></view>
+        <view class="task-main"><text class="tool-name">{{item.status === 'unprocessed' ? '待继续处理' : item.toolName}}</text><text class="file-name">{{item.sourceFileName || item.sourceName}}</text></view>
+        <text class="status {{item.status}}">{{item.statusText}}</text>
+      </view>
+      <view class="task-meta"><text>{{item.sizeText}}<text wx:if="{{item.status === 'success' && item.resultCount}}"> · {{item.resultCount}} 个结果</text></text><text>{{item.createdTime}}</text></view>
+      <view wx:if="{{item.status === 'processing' || item.status === 'pending'}}" class="progress"><view class="progress-inner" style="width: {{item.progress || 8}}%;"></view></view>
+      <view wx:if="{{!batchMode}}" class="task-actions">
+        <button wx:if="{{item.status === 'unprocessed'}}" class="primary" data-id="{{item.id}}" disabled="{{!!busyTaskId}}" aria-label="继续处理{{item.sourceFileName || item.sourceName}}" catchtap="continueUnprocessed">继续处理</button>
+        <button wx:elif="{{item.status === 'success'}}" class="primary" data-item="{{item}}" disabled="{{!!busyTaskId}}" aria-label="查看{{item.sourceFileName || item.sourceName}}的处理结果" catchtap="openResult">查看结果</button>
+        <button class="danger" data-id="{{item.id}}" disabled="{{!!busyTaskId}}" loading="{{busyTaskId === item.id && busyAction === 'delete'}}" aria-label="删除{{item.sourceFileName || item.sourceName}}任务" catchtap="remove">删除记录</button>
+      </view>
+      <view wx:else class="batch-card-hint">{{item.canSelect ? (item.selected ? '已加入批量操作' : '点击左侧方框选择') : '处理中任务暂不能批量操作'}}</view>
+    </view>
+  </view>
+  <empty-state wx:else compact="{{true}}" frosted="{{pageTheme.active}}" title="{{searchKeyword ? '没有找到相关记录' : (activeFilter === 'unprocessed' ? '暂无未处理文件' : '暂无任务记录')}}" description="{{searchKeyword ? '请尝试其他文件名或工具名称' : (activeFilter === 'unprocessed' ? '返回工具页上传的文件会保存在这里' : '处理完成的文件会显示在这里')}}" />
+  <view wx:if="{{cachedTasks.length}}" class="cached-results">
+    <view class="list-heading"><view><text class="list-title">本地缓存</text><text class="list-subtitle">已缓存文件可再次打开；清理微信数据后可能丢失</text></view></view>
+    <view wx:for="{{cachedTasks}}" wx:key="taskId" class="task-card cached-card"><text class="file-name">{{item.name}}</text><view class="task-actions"><button class="primary" data-id="{{item.taskId}}" bindtap="openCached">打开 {{item.count}} 个文件</button><button class="danger" data-id="{{item.taskId}}" disabled="{{!!cacheBusyTaskId}}" loading="{{cacheBusyTaskId === item.taskId}}" bindtap="removeCached">删除缓存</button></view></view>
+  </view>
+  <view wx:if="{{batchMode}}" class="batch-toolbar">
+    <view class="batch-summary"><text>已选 {{selectedIds.length}} 条</text><text aria-role="button" bindtap="toggleSelectAll">{{allSelected ? '取消全选' : '全选当前'}}</text></view>
+    <view class="batch-buttons"><button disabled="{{!selectedSuccessCount || batchBusy}}" loading="{{batchBusy && batchAction === 'download'}}" bindtap="batchDownload">批量下载 {{selectedSuccessCount}}</button><button class="danger" disabled="{{!selectedIds.length || batchBusy}}" loading="{{batchBusy && batchAction === 'delete'}}" bindtap="batchDelete">批量删除</button></view>
+  </view>
+</view>

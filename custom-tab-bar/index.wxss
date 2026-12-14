@@ -1,0 +1,50 @@
+.tab-bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 999;
+  display: flex;
+  height: calc(108rpx + constant(safe-area-inset-bottom));
+  height: calc(108rpx + env(safe-area-inset-bottom));
+  padding: 8rpx 20rpx constant(safe-area-inset-bottom);
+  padding: 8rpx 20rpx env(safe-area-inset-bottom);
+  border-top: 1rpx solid #e2e8f2;
+  background: rgba(255, 255, 255, .98);
+  box-shadow: 0 -10rpx 28rpx rgba(54, 77, 138, .075);
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rpx;
+  color: #98a7c0;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.tab-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46rpx;
+  height: 46rpx;
+}
+
+.icon-home::before { position:absolute;right:8rpx;bottom:5rpx;left:8rpx;height:24rpx;border:4rpx solid currentColor;border-top:0;border-radius:3rpx 3rpx 5rpx 5rpx;content:''; }
+.icon-home::after { position:absolute;top:4rpx;left:10rpx;width:24rpx;height:24rpx;border-top:4rpx solid currentColor;border-left:4rpx solid currentColor;border-radius:4rpx 0 0;content:'';transform:rotate(45deg); }
+.icon-file { box-sizing:border-box; width:34rpx;height:40rpx;margin:3rpx 6rpx;border:4rpx solid currentColor;border-radius:6rpx;background:#fff; }
+.icon-file::before { position:absolute;top:-4rpx;right:-4rpx;width:12rpx;height:12rpx;border-left:4rpx solid currentColor;border-bottom:4rpx solid currentColor;background:#fff;content:''; }
+.icon-file::after { position:absolute;right:6rpx;bottom:8rpx;left:6rpx;height:4rpx;border-radius:4rpx;background:currentColor;box-shadow:0 -10rpx 0 currentColor;content:''; }
+.icon-help::before { position:absolute;top:4rpx;left:8rpx;width:26rpx;height:26rpx;border:4rpx solid currentColor;border-radius:50%;content:'?';font-family:Arial,sans-serif;font-size:22rpx;font-weight:700;line-height:26rpx;text-align:center; }
+.icon-profile::before { position:absolute;top:2rpx;left:14rpx;width:14rpx;height:14rpx;border:4rpx solid currentColor;border-radius:50%;content:''; }
+.icon-profile::after { position:absolute;bottom:3rpx;left:5rpx;width:32rpx;height:17rpx;border:4rpx solid currentColor;border-bottom:0;border-radius:22rpx 22rpx 0 0;content:''; }
+.tab-item.active { color: #4c73ff; }
+
+.icon-image::before { position:absolute;inset:5rpx 3rpx;border:4rpx solid currentColor;border-radius:6rpx;content:""; }
+.icon-image::after { position:absolute;left:10rpx;bottom:9rpx;width:22rpx;height:17rpx;border-top:4rpx solid currentColor;border-left:4rpx solid currentColor;transform:rotate(45deg);content:""; }
+.icon-image { background:radial-gradient(circle at 31rpx 14rpx,currentColor 3rpx,transparent 4rpx); }

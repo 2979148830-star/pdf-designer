@@ -1,0 +1,2 @@
+@import "../pdf-encrypt/index.wxss";
+.permission-card { padding-bottom: 8rpx; }.permission-row { display:flex; align-items:center; justify-content:space-between; padding:25rpx 0; border-bottom:1rpx solid #edf1f8; color:#273753; font-size:28rpx; }.permission-row:last-child { border-bottom:0; }.permission-row .hint { display:block; margin-top:7rpx; color:#91a0b8; font-size:22rpx; }

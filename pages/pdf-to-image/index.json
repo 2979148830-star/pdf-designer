@@ -1,0 +1,1 @@
+{ "navigationStyle": "custom", "navigationBarTitleText": "PDF转图片", "usingComponents": { "upload-workflow": "/components/upload-workflow/index" } }

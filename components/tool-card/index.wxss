@@ -1,0 +1,42 @@
+.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 154rpx;
+  padding: 2rpx 4rpx 12rpx;
+  transition: transform .18s ease;
+}
+.tool-hover { transform: scale(.94); opacity: .84; }
+.tool-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 92rpx;
+  height: 92rpx;
+  margin-bottom: 14rpx;
+  border: 1rpx solid rgba(255, 255, 255, .8);
+  border-radius: 24rpx;
+}
+.tool-icon.blue { background: #eaf1ff; box-shadow: 0 8rpx 18rpx rgba(68, 101, 229, .07); }
+.tool-icon.red { background: #ffedef; box-shadow: 0 8rpx 18rpx rgba(229, 65, 71, .06); }
+.tool-icon.orange { background: #fff3e3; box-shadow: 0 8rpx 18rpx rgba(235, 125, 29, .06); }
+.tool-icon.purple { background: #f4ecff; box-shadow: 0 8rpx 18rpx rgba(122, 63, 242, .065); }
+.tool-icon.teal { background: #e8faf7; box-shadow: 0 8rpx 18rpx rgba(14, 165, 160, .07); }
+.tool-icon.green { background: #e9f9ef; box-shadow: 0 8rpx 18rpx rgba(25, 185, 107, .07); }
+.tool-icon-image { width: 68rpx; height: 68rpx; }
+.tool-name {
+  width: 100%;
+  overflow: hidden;
+  color: #2c3b57;
+  min-height: 60rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.2rpx;
+  text-align: center;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}

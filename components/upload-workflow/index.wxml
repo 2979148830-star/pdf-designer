@@ -1,0 +1,8 @@
+<view class="page-shell {{compactTop ? 'compact-top' : ''}}">
+  <view class="info-card"><view class="info-icon">i</view><text>{{config.description}} 单个文件最大 <text class="em">50MB</text>。</text></view>
+  <upload-box wx:if="{{!file}}" tags="{{config.tags}}" bind:choose="choose" />
+  <file-card wx:else file="{{file}}" bind:remove="remove" />
+  <view wx:if="{{state === 'success'}}" class="result-tip"><text class="result-icon">✓</text><view><text class="result-title">处理完成</text><text class="result-copy">结果已加入“文件”任务记录，打开后可保存</text></view></view>
+  <ad-slot wx:if="{{state === 'success' && resultAdsEnabled}}" ad-type="resultBannerAd" />
+</view>
+<bottom-action status="{{stateText}}" hint="{{file ? '可以开始处理' : '请先选择指定格式文件'}}" button-text="{{config.action}}" disabled="{{!file}}" loading="{{loading}}" upload-progress="{{uploadProgress}}" upload-stage="{{uploadStage}}" bind:submit="submit" />

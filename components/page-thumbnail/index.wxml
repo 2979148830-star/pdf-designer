@@ -1,0 +1,10 @@
+<view class="thumb-wrap" bindtap="tap" bindlongpress="longpress">
+  <view class="thumb {{selected ? 'selected' : ''}}">
+    <page-preview wx:if="{{page.thumbnailPath || page.thumbnailUrl}}" class="page-image" src="{{page.thumbnailPath || page.thumbnailUrl}}" rotation="{{page.rotation || 0}}" lazy />
+    <block wx:else><view class="doc-line wide"></view><view class="doc-line"></view><view class="doc-line short"></view></block>
+    <text class="page-number">{{page.label || page.number}}</text>
+    <text wx:if="{{page.rotation}}" class="rotation">{{page.rotation}}°</text>
+    <view wx:if="{{selectable}}" class="check">{{selected ? '✓' : ''}}</view>
+  </view>
+  <view wx:if="{{splitAfter}}" class="split-line"><text class="split-label">分割</text></view>
+</view>

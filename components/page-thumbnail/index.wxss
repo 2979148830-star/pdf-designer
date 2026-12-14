@@ -1,0 +1,19 @@
+.thumb-wrap { position: relative; min-width: 0; }
+.thumb {
+  position: relative; height: 154rpx; padding: 18rpx 14rpx;
+  border: 2rpx solid transparent; border-radius: 16rpx;
+  background: linear-gradient(180deg,#f5f7fb,#e2e7ef); overflow: hidden;
+}
+.thumb.selected { border-color: #4c73ff; background: linear-gradient(180deg,#edf3ff,#dce8ff); }
+.page-image { position:absolute;inset:0;width:100%;height:100%;background:#fff; }
+.doc-line { width: 62%; height: 7rpx; margin-bottom: 9rpx; border-radius: 8rpx; background: #fff; }
+.doc-line.wide { width: 82%; }.doc-line.short { width: 46%; }
+.page-number {
+  position: absolute; top: 58rpx; left: 50%; display: flex; align-items: center; justify-content: center;
+  min-width: 44rpx; height: 44rpx; padding: 0 9rpx; border-radius: 999rpx;
+  background: rgba(255,255,255,.92); color: #3b4961; font-size: 23rpx; font-weight: 750; transform: translateX(-50%); box-shadow:0 2rpx 8rpx rgba(31,44,75,.18);
+}
+.check { position: absolute; top: 8rpx; right: 8rpx; display: flex; align-items: center; justify-content: center; width: 34rpx; height: 34rpx; border: 2rpx solid #4c73ff; border-radius: 50%; background: #fff; color: #4c73ff; font-size: 20rpx; font-weight: 800; }
+.rotation { position: absolute; right: 8rpx; bottom: 8rpx; padding: 3rpx 8rpx; border-radius: 8rpx; background: #4c73ff; color: #fff; font-size: 18rpx; }
+.split-line { position: absolute; right: -10rpx; top: 0; z-index: 3; width: 5rpx; height: 154rpx; background: #ff6b6b; }
+.split-label { position: absolute; top: 61rpx; left: -24rpx; padding: 4rpx 8rpx; border-radius: 8rpx; background: #ff6b6b; color: #fff; font-size: 17rpx; }

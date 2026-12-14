@@ -1,0 +1,33 @@
+# Secrets and machine-local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+project.private.config.json
+config/*.local.js
+.cloudbase-browser-profile/
+.playwright-cli/
+.codex-tools/
+
+# Dependencies, models, generated files, user files
+**/node_modules/
+.venv/
+server/.venv/
+server/data/
+server/models/
+tmp/
+output/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+*.log
+*.zip
+tests/all-wxml.js
+tests/all-wxss.js
+assets/themes/
+.DS_Store
+Thumbs.db

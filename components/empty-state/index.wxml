@@ -1,0 +1,1 @@
+<view class="empty {{compact ? 'compact' : ''}} {{frosted ? 'frosted' : ''}}"><view class="empty-icon"><view class="empty-line"></view><view class="empty-line short"></view></view><text class="title">{{title}}</text><text wx:if="{{description}}" class="description">{{description}}</text></view>

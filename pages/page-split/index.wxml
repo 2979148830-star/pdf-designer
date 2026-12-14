@@ -1,0 +1,11 @@
+<tool-header title="页面切分" />
+<view class="page-shell">
+  <view class="info-card"><view class="info-icon">i</view><text>将每页按<text class="em">行列网格</text>切分为多个子页面，可选择输出排列方向。</text></view>
+  <upload-box wx:if="{{!file}}" tags="{{['PDF','最大50MB']}}" bind:choose="choose" />
+  <block wx:else>
+    <file-card file="{{file}}" pages="{{totalPages}}" replaceable bind:replace="choose" bind:remove="remove" />
+    <view class="white-card section-gap"><text class="parameter-label">切分网格</text><view class="grid-controls"><view class="stepper"><text class="step-label">行数</text><view><button data-field="rows" data-delta="-1" bindtap="step">−</button><text>{{rows}} 行</text><button data-field="rows" data-delta="1" bindtap="step">＋</button></view></view><text class="times">×</text><view class="stepper"><text class="step-label">列数</text><view><button data-field="cols" data-delta="-1" bindtap="step">−</button><text>{{cols}} 列</text><button data-field="cols" data-delta="1" bindtap="step">＋</button></view></view></view><text class="calc">每页切分为 <text>{{rows * cols}}</text> 个子页面</text></view>
+    <view class="white-card section-gap"><text class="parameter-label">输出顺序</text><view class="order-options"><view class="order-card {{order === 'z' ? 'active' : ''}}" data-order="z" bindtap="setOrder"><view class="order-grid" style="grid-template-columns: repeat({{cols}}, 1fr);"><text wx:for="{{zCells}}" wx:key="number">{{item.number}}</text></view><text>Z字形</text></view><view class="order-card {{order === 'reverse' ? 'active' : ''}}" data-order="reverse" bindtap="setOrder"><view class="order-grid" style="grid-template-columns: repeat({{cols}}, 1fr);"><text wx:for="{{reverseCells}}" wx:key="number">{{item.number}}</text></view><text>反Z字形</text></view></view></view>
+  </block>
+</view>
+<bottom-action status="{{file ? '原 ' + totalPages + ' 页' : '尚未选择文件'}}" hint="{{file ? '输出 ' + outputPages + ' 页' : '请先选择PDF'}}" button-text="开始切分" disabled="{{!file}}" loading="{{loading}}" bind:submit="submit" />
